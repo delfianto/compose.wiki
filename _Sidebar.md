@@ -17,7 +17,7 @@
 
 ## Infrastructure
 
-- [Core Services (panel)](Core-Infrastructure)
+- [Core Services](Core-Services)
 - [Database Stack](Database-Stack)
 - [Docker Configuration](Docker-Configuration)
 
