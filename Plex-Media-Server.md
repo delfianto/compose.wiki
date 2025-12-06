@@ -1,5 +1,3 @@
-# Plex Media Server
-
 Plex Media Server with Tautulli analytics for streaming your personal media library with GPU-accelerated transcoding and detailed usage monitoring.
 
 ## Overview

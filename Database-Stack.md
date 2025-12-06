@@ -1,5 +1,3 @@
-# Database Stack
-
 A comprehensive Docker Compose stack providing essential database services for AI/ML applications and general development. This stack includes NoSQL document storage, SQL with vector search capabilities, and specialized vector databases for semantic search.
 
 ## Overview

@@ -1,5 +1,3 @@
-# Docker Compose Wrapper
-
 Enhanced `compose` command that simplifies Docker Compose operations with automatic environment file detection, sensible defaults, and improved usability.
 
 ## Overview

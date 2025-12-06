@@ -1,5 +1,3 @@
-# Port Reference
-
 Complete reference of all ports used by services in the Docker Compose orchestration framework.
 
 ## External Ports (Host Exposed)

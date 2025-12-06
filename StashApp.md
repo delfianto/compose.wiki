@@ -1,5 +1,3 @@
-# StashApp
-
 StashApp is a self-hosted personal media server and organizer for managing, tagging, and browsing your personal media collection with a modern web interface.
 
 ## Overview

@@ -1,5 +1,3 @@
-# GenAI Overview
-
 Comprehensive AI/ML service stack for local inference, chat interfaces, embeddings, and image generation - all running on your own hardware with complete privacy and control.
 
 ## Overview

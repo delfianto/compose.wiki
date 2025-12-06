@@ -1,5 +1,3 @@
-# Environment Variables
-
 Complete reference of environment variables used across the Docker Compose orchestration framework.
 
 ## Global Environment Variables

@@ -1,5 +1,3 @@
-# Embedding Services
-
 Text Embeddings Inference (TEI) service for generating vector embeddings used in semantic search, RAG (Retrieval-Augmented Generation), and similarity matching.
 
 ## Overview

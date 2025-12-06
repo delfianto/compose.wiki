@@ -1,5 +1,3 @@
-# Domain & SSL Setup
-
 This project uses Traefik with Let's Encrypt for automatic SSL/TLS certificate management via Cloudflare DNS challenge.
 
 ## Why You Need a Domain

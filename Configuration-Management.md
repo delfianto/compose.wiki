@@ -1,5 +1,3 @@
-# Configuration Management
-
 This project uses a multi-layered environment configuration system to separate shell interpolation, container environment variables, and deployment-specific secrets.
 
 ## Table of Contents
@@ -541,5 +539,4 @@ POSTGRES_PASSWORD=super_secret_postgres_password
 
 - [Quick Start](Quick-Start) - Initial setup
 - [Environment Variables](Environment-Variables) - Complete variable reference
-- [Security Best Practices](Security-Best-Practices) - Secrets management
 - [Troubleshooting](Troubleshooting) - Common configuration issues

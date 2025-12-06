@@ -1,5 +1,3 @@
-# Image Generation
-
 SwarmUI provides a powerful web interface for Stable Diffusion image generation with ComfyUI backend, supporting advanced workflows, ControlNet, LoRA, and batch generation.
 
 ## Overview

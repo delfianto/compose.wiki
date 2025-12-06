@@ -1,5 +1,3 @@
-# Plugin: Network Bootstrap (docker nbs)
-
 Docker CLI plugin for bootstrapping isolated Docker networks from a TOML configuration file - creating the network infrastructure for the orchestration framework.
 
 ## Overview

@@ -1,5 +1,3 @@
-# Installation and Deployment
-
 Complete guide to installing and deploying the systemd integration framework using `systemd.py` - the master installation and dependency management tool.
 
 ## Overview

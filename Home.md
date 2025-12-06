@@ -1,5 +1,3 @@
-# Docker Compose Orchestration Project
-
 Welcome to the comprehensive **systemd-managed Docker Compose framework** for self-hosted infrastructure!
 
 ## What is This?

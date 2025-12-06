@@ -1,5 +1,3 @@
-# Architecture Overview
-
 This document describes the overall architecture, design principles, and system organization of the Docker Compose orchestration framework.
 
 ## System Design Principles

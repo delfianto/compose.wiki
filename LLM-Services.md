@@ -1,6 +1,4 @@
-# LLM Services
-
-Local large language model inference with Ollama and modern chat interfaces (Open WebUI and LibreChat) for private, cost-free AI conversations.
+Local large language model inference with Ollama and modern chat interfaces (Open WebUI and LibreChat ~ WIP) for private, cost-free AI conversations.
 
 ## Overview
 

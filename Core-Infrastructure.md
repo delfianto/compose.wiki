@@ -1,5 +1,3 @@
-# Core Infrastructure (panel)
-
 The panel stack provides the foundational infrastructure services for the entire Docker Compose orchestration framework. This includes reverse proxy, SSL/TLS management, container administration, and unified dashboard services.
 
 ## Overview

@@ -1,5 +1,3 @@
-# Network Topology
-
 This page details the Docker network architecture, including network definitions, isolation strategy, and service placement.
 
 ## Overview

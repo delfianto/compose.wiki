@@ -1,5 +1,3 @@
-# Service Management
-
 Comprehensive guide to managing Docker Compose services using `composectl` - the systemd service controller that simplifies day-to-day operations.
 
 ## Overview

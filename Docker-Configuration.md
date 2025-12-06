@@ -1,5 +1,3 @@
-# Docker Configuration
-
 Docker daemon and client configuration files that enhance Docker functionality and integrate GPU support for this orchestration framework.
 
 ## Overview

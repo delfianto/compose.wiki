@@ -1,5 +1,3 @@
-# Plugin: Image Management (docker img, docker imu)
-
 Docker CLI plugins for listing and updating Docker images - `docker img` for organized image viewing and `docker imu` for bulk image updates.
 
 ## Overview

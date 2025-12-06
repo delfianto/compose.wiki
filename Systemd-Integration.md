@@ -1,5 +1,3 @@
-# Systemd Integration
-
 A comprehensive systemd-based management system for Docker Compose projects that solves Docker's unreliable container auto-start mechanisms through proper dependency management and service orchestration.
 
 ## The Problem: Why Docker Auto-Start is Unreliable

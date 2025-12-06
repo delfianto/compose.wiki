@@ -1,5 +1,3 @@
-# Prerequisites
-
 Before installing this Docker Compose orchestration framework, ensure your system meets these requirements.
 
 ## Required Knowledge

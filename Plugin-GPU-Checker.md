@@ -1,5 +1,3 @@
-# Plugin: GPU Checker (docker smi)
-
 Docker CLI plugin for verifying NVIDIA GPU availability and configuration for Docker containers.
 
 ## Overview

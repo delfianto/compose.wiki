@@ -1,5 +1,3 @@
-# Plugin: Container Status (docker pps)
-
 Enhanced container status display with brief table format and detailed verbose output - a better alternative to `docker ps`.
 
 ## Overview

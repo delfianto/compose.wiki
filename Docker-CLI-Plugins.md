@@ -1,5 +1,3 @@
-# Docker CLI Plugins
-
 This project includes 5 custom Docker CLI plugins that extend Docker's functionality with useful tools for image management, network setup, and GPU monitoring.
 
 ## Overview
