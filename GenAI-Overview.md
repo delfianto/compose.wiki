@@ -427,28 +427,6 @@ docker network ls | grep genai
 nvidia-smi
 ```
 
-## Security Considerations
-
-### Network Isolation
-
-- GenAI services isolated in `genai` network
-- No direct internet access (internal network)
-- Web UIs only accessible via Traefik
-
-### Data Privacy
-
-- All inference happens locally
-- No data sent to external APIs
-- Chat history stored in local database
-- Models downloaded once, used offline
-
-### Access Control
-
-- Traefik handles authentication
-- Open WebUI has built-in user management
-- Consider VPN for remote access
-- Firewall rules to restrict access
-
 ## Related Documentation
 
 - [LLM Services](LLM-Services) - Ollama and chat interfaces

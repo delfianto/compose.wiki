@@ -447,30 +447,13 @@ sudo composectl restart plex
 
 ## Best Practices
 
-1. **Use proper naming** - Follow Plex conventions for auto-matching
+1. **Use proper naming** - Follow Plex conventions for auto-matching ([FileBot](https://www.filebot.net/) is a very nice tool for this purpose)
 2. **Enable hardware transcoding** - Requires Plex Pass but worth it
 3. **Regular library scans** - Set up scheduled tasks
 4. **Optimize database** - Weekly maintenance task
 5. **Monitor with Tautulli** - Track usage and issues
 6. **Backup Plex database** - `${DATA_DIR}/plex/config/Library/`
 7. **Use SSD for transcode** - Much faster than HDD
-8. **Keep media organized** - Easier to manage and scan
-
-## Security Considerations
-
-### Access Control
-
-- **Plex Accounts** - Require Plex account for access
-- **Home Users** - For family members without separate accounts
-- **Library Sharing** - Grant only necessary libraries to users
-- **Traefik Auth** - Optional basic auth on Traefik routes
-
-### Network Security
-
-- **No Port Forwarding** - Use Traefik reverse proxy instead
-- **HTTPS Only** - Traefik provides SSL/TLS
-- **VPN Access** - Consider VPN for remote access
-- **Firewall Rules** - Restrict access to trusted IPs
 
 ## Related Documentation
 

@@ -203,27 +203,6 @@ docker exec stash sqlite3 /root/.stash/database/stash-go.sqlite "PRAGMA integrit
 6. **Secure access** - Use Traefik auth or StashApp auth
 7. **Update regularly** - Check for updates periodically
 
-## Security Considerations
-
-### Access Control
-
-- Enable authentication in StashApp settings
-- Use strong passwords
-- Consider Traefik basic auth as additional layer
-- Use HTTPS only (via Traefik)
-
-### Network Security
-
-- Keep service behind Traefik (no direct exposure)
-- Use VPN for remote access if desired
-- Restrict access with firewall rules
-
-### Privacy
-
-- All data stays on your server
-- No external API calls (except for scrapers if enabled)
-- Full control over your content
-
 ## Related Documentation
 
 - [Core Infrastructure](Core-Infrastructure) - Traefik reverse proxy
