@@ -191,9 +191,13 @@ env_file:
 ### Why This Pattern?
 
 ✅ **Separation of Secrets**: Base config in git, secrets in `.local` files (gitignored)
+
 ✅ **Machine-Specific Settings**: Different paths, GPU IDs, domains per deployment
+
 ✅ **Team Collaboration**: Share base config, customize locally
+
 ✅ **Security**: Never commit passwords, API keys, or tokens
+
 ✅ **Flexibility**: Same compose files work across environments
 
 ## Environment Variable Precedence
