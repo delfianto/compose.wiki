@@ -8,6 +8,7 @@ Docker CLI plugin for verifying NVIDIA GPU availability and configuration for Do
 **Location**: `~/.docker/cli-plugins/docker-smi`
 
 `docker smi` checks:
+
 1. Docker daemon accessibility
 2. NVIDIA Container Toolkit installation
 3. GPU availability by running nvidia-smi in test container
@@ -80,6 +81,7 @@ Checks if NVIDIA Container Toolkit is installed.
 ### 3. GPU Test Container
 
 Runs test container with GPU access:
+
 ```bash
 docker run --rm --gpus all nvidia/cuda:12.0-base nvidia-smi
 ```
@@ -159,6 +161,7 @@ docker --help | grep smi
 ```
 
 **Solutions:**
+
 ```bash
 # Check Docker is running
 sudo systemctl status docker
@@ -181,6 +184,7 @@ sudo usermod -aG docker $USER
 ```
 
 **Solutions:**
+
 ```bash
 # Install NVIDIA Container Toolkit (Ubuntu/Debian)
 distribution=$(. /etc/os-release;echo $ID$VERSION_ID)
@@ -208,6 +212,7 @@ docker smi
 ```
 
 **Solutions:**
+
 ```bash
 # Check GPU on host
 nvidia-smi

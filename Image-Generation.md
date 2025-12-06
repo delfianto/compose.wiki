@@ -24,11 +24,13 @@ SwarmUI is a feature-rich interface for AI image generation using Stable Diffusi
 ### GPU Requirements
 
 **Minimum:**
+
 - NVIDIA GPU with 6GB+ VRAM
 - Models: SD 1.5 (512x512)
 - Generation time: 10-30 seconds per image
 
 **Recommended:**
+
 - NVIDIA GPU with 12GB+ VRAM (RTX 3080, 4080, 4090)
 - Models: SDXL (1024x1024)
 - Generation time: 5-15 seconds per image
@@ -36,12 +38,12 @@ SwarmUI is a feature-rich interface for AI image generation using Stable Diffusi
 
 **VRAM Usage by Model:**
 
-| Model | Resolution | VRAM | Speed (RTX 4090) |
-|-------|-----------|------|------------------|
-| SD 1.5 | 512x512 | 4-6 GB | 3-5 sec |
-| SD 1.5 | 768x768 | 6-8 GB | 8-12 sec |
-| SDXL | 1024x1024 | 8-10 GB | 10-15 sec |
-| SD3 | 1024x1024 | 10-12 GB | 12-18 sec |
+| Model  | Resolution | VRAM     | Speed (RTX 4090) |
+| ------ | ---------- | -------- | ---------------- |
+| SD 1.5 | 512x512    | 4-6 GB   | 3-5 sec          |
+| SD 1.5 | 768x768    | 6-8 GB   | 8-12 sec         |
+| SDXL   | 1024x1024  | 8-10 GB  | 10-15 sec        |
+| SD3    | 1024x1024  | 10-12 GB | 12-18 sec        |
 
 ### Storage Requirements
 
@@ -136,12 +138,14 @@ composectl logs -f genai-swarmui
 ### Download Models
 
 **Built-in Model Browser:**
+
 1. Click "Models" tab in SwarmUI
 2. Browse available models
 3. Click "Download" on desired model
 4. Wait for download (2-6 GB)
 
 **Manual Download:**
+
 ```bash
 # Download to host
 cd ${DATA_DIR}/models/Stable-diffusion
@@ -156,11 +160,13 @@ wget https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/resolve/mai
 **Popular Starting Models:**
 
 **SD 1.5 (2GB each):**
+
 - Realistic Vision v5.0
 - DreamShaper 8
 - Deliberate v2
 
 **SDXL (6GB each):**
+
 - SDXL Base 1.0
 - SDXL Refiner 1.0
 - Juggernaut XL
@@ -174,6 +180,7 @@ wget https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/resolve/mai
 ### LoRA and Extensions
 
 **LoRAs** (style adaptations):
+
 ```bash
 cd ${DATA_DIR}/models/Lora
 # Download LoRA files (.safetensors)
@@ -181,6 +188,7 @@ cd ${DATA_DIR}/models/Lora
 ```
 
 **ControlNet** (composition control):
+
 ```bash
 cd ${DATA_DIR}/models/ControlNet
 # Download ControlNet models
@@ -193,30 +201,33 @@ cd ${DATA_DIR}/models/ControlNet
 
 1. **Select Model**: Choose from dropdown (e.g., "realistic-vision-v5")
 2. **Write Prompt**: Describe desired image
-   ```
-   Positive: "a beautiful sunset over mountains, detailed, 4k"
-   Negative: "blurry, low quality, deformed"
-   ```
+    ```
+    Positive: "a beautiful sunset over mountains, detailed, 4k"
+    Negative: "blurry, low quality, deformed"
+    ```
 3. **Set Parameters**:
-   - Resolution: 512x512 (SD 1.5) or 1024x1024 (SDXL)
-   - Steps: 20-30 (more = better quality, slower)
-   - CFG Scale: 7-8 (how closely to follow prompt)
-   - Seed: -1 (random) or specific number (reproducible)
+    - Resolution: 512x512 (SD 1.5) or 1024x1024 (SDXL)
+    - Steps: 20-30 (more = better quality, slower)
+    - CFG Scale: 7-8 (how closely to follow prompt)
+    - Seed: -1 (random) or specific number (reproducible)
 4. **Click Generate**: Wait 5-30 seconds
 
 ### Advanced Parameters
 
 **Sampling Methods:**
+
 - **DPM++ 2M Karras** - Good quality, fast
 - **Euler a** - Creative, varied results
 - **DDIM** - Stable, predictable
 
 **Resolution Guidelines:**
+
 - SD 1.5: 512x512, 512x768, 768x512
 - SDXL: 1024x1024, 1024x1536, 1536x1024
 - Non-standard resolutions may produce artifacts
 
 **CFG Scale:**
+
 - 1-5: Loose interpretation, creative
 - 7-8: Balanced (recommended)
 - 10-15: Strict adherence, may over-saturate
@@ -224,6 +235,7 @@ cd ${DATA_DIR}/models/ControlNet
 ### Batch Generation
 
 Generate multiple images:
+
 1. Set "Batch Size": Number of images per generation
 2. Set "Batch Count": How many batches to run
 3. Total images = Batch Size × Batch Count
@@ -235,11 +247,13 @@ Example: Batch Size 4, Batch Count 3 = 12 images
 ### ComfyUI Workflows
 
 Access ComfyUI for node-based workflows:
+
 1. Click "Advanced" → "ComfyUI"
 2. Build custom workflows with nodes
 3. Save workflows for reuse
 
 **Common Workflows:**
+
 - Text-to-Image with refinement
 - Image-to-Image transformation
 - Inpainting and outpainting
@@ -250,12 +264,14 @@ Access ComfyUI for node-based workflows:
 Control composition with reference images:
 
 **Use Cases:**
+
 - **Pose Control**: Match character poses
 - **Depth Map**: Control 3D structure
 - **Canny Edge**: Line art guidance
 - **Scribble**: Rough sketch to image
 
 **Setup:**
+
 1. Upload reference image
 2. Select ControlNet model (e.g., canny, depth, pose)
 3. Adjust weight (0.5-1.0)
@@ -264,11 +280,13 @@ Control composition with reference images:
 ### LoRA Application
 
 Apply style modifications:
+
 1. Select LoRA from list
 2. Set weight (0.5-1.0 typical)
 3. Combine multiple LoRAs (keep total weight < 2.0)
 
 **Example:**
+
 - Base: SDXL model
 - LoRA 1: "Anime style" (weight 0.7)
 - LoRA 2: "Detailed faces" (weight 0.5)
@@ -276,6 +294,7 @@ Apply style modifications:
 ### Upscaling
 
 Increase resolution of generated images:
+
 1. Generate base image (512x512)
 2. Click "Upscale" or "Hi-Res Fix"
 3. Select upscale model (ESRGAN, Real-ESRGAN)
@@ -286,11 +305,13 @@ Increase resolution of generated images:
 ### Effective Prompts
 
 **Structure:**
+
 ```
 [subject], [style], [details], [quality modifiers]
 ```
 
 **Example Good Prompt:**
+
 ```
 Positive:
 masterpiece, best quality, highly detailed,
@@ -304,6 +325,7 @@ watermark, signature, text
 ```
 
 **Techniques:**
+
 - **Weights**: (keyword:1.2) increases importance
 - **Emphasis**: (keyword)++ or **keyword**
 - **De-emphasis**: [keyword] or (keyword:0.8)
@@ -311,12 +333,14 @@ watermark, signature, text
 ### Quality Modifiers
 
 **Positive:**
+
 - masterpiece, best quality, highly detailed
 - 8k, uhd, professional, award winning
 - intricate details, sharp focus
 - beautiful, stunning, gorgeous
 
 **Negative:**
+
 - low quality, blurry, deformed
 - ugly, bad anatomy, mutation
 - watermark, text, signature
@@ -327,18 +351,21 @@ watermark, signature, text
 ### GPU Memory Management
 
 **Check VRAM usage:**
+
 ```bash
 nvidia-smi
 watch -n 1 nvidia-smi  # Monitor during generation
 ```
 
 **Optimize VRAM:**
+
 - Use SD 1.5 instead of SDXL (saves 4GB)
 - Lower resolution (512x512 vs 768x768)
 - Reduce batch size
 - Close other GPU services (Ollama, etc.)
 
 **VRAM-Saving Techniques:**
+
 ```
 - Model: SD 1.5 instead of SDXL (-4GB)
 - Resolution: 512x512 instead of 1024x1024 (-4GB)
@@ -348,12 +375,14 @@ watch -n 1 nvidia-smi  # Monitor during generation
 ### Generation Speed
 
 **Factors:**
+
 - GPU compute capability (newer = faster)
 - Model size (SD 1.5 faster than SDXL)
 - Resolution (smaller = faster)
 - Steps (fewer = faster, lower quality)
 
 **Optimize Speed:**
+
 - Use DPM++ 2M Karras sampler (fast)
 - Reduce steps to 20-25
 - Lower resolution for testing
@@ -362,6 +391,7 @@ watch -n 1 nvidia-smi  # Monitor during generation
 ### Batch Processing
 
 Generate many variations efficiently:
+
 1. Lock seed for consistency
 2. Vary prompt slightly
 3. Use batch generation
@@ -395,11 +425,13 @@ sudo composectl restart genai-swarmui
 ### Black/Blank Images
 
 **Causes:**
+
 - NSFW filter triggered
 - Model incompatibility
 - Incorrect VAE
 
 **Solutions:**
+
 - Adjust prompt (remove triggers)
 - Try different model
 - Change VAE or use "None"

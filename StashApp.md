@@ -7,6 +7,7 @@ StashApp is a self-hosted personal media server and organizer for managing, tagg
 **Service**: `stash` (`/srv/compose/stash`)
 
 StashApp provides a web-based interface for organizing and browsing personal media with features like:
+
 - Media library management with tagging and ratings
 - Metadata scraping and organization
 - Web-based player
@@ -84,11 +85,13 @@ composectl logs -f stash
 ### Library Management
 
 **Adding Content:**
+
 1. Place files in `${FILE_DIR}`
 2. Settings → Library → Scan
 3. StashApp indexes and organizes
 
 **Organizing:**
+
 - Tag content for categorization
 - Rate and mark favorites
 - Add custom metadata
@@ -97,11 +100,13 @@ composectl logs -f stash
 ### Metadata
 
 **Scraping:**
+
 - Configure scrapers in settings
 - Auto-scrape during library scan
 - Manual scrape via context menu
 
 **Manual Editing:**
+
 - Click content to open details
 - Edit tab to modify metadata
 - Save changes
@@ -109,11 +114,13 @@ composectl logs -f stash
 ### Search and Filtering
 
 **Search:**
+
 - Use search bar for text queries
 - Filter by tags, performers, studios
 - Advanced filters for detailed queries
 
 **Saved Filters:**
+
 - Create and save common filters
 - Quick access to filtered views
 
@@ -122,15 +129,18 @@ composectl logs -f stash
 ### Optimization
 
 **Database:**
+
 - Use SSD for `${DATA_DIR}` if possible
 - Regular database optimization in settings
 
 **Previews:**
+
 - Generated thumbnails stored in `generated/`
 - Takes space but improves performance
 - Can regenerate if deleted
 
 **Scanning:**
+
 - Large libraries take time to scan
 - Run scans during off-peak hours
 - Use incremental scans for updates
@@ -157,6 +167,7 @@ sudo composectl restart stash
 ### Library Not Scanning
 
 **Solutions:**
+
 - Check file permissions: `ls -la ${FILE_DIR}`
 - Verify UID/GID in .env.local match owner
 - Check logs for errors
@@ -178,6 +189,7 @@ docker exec stash sqlite3 /root/.stash/database/stash-go.sqlite "PRAGMA integrit
 ### Access Denied
 
 **Solutions:**
+
 - Check Traefik configuration
 - Verify domain DNS
 - Check firewall rules

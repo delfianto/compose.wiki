@@ -7,6 +7,7 @@ Complete guide to installing and deploying the systemd integration framework usi
 **Tool**: `systemd.py` (located at `/srv/compose/utils/systemd.py`)
 
 The installation script deploys the complete systemd integration framework, including:
+
 - `compose` - Docker Compose wrapper
 - `composectl` - Service controller
 - `docker-compose@.service` - Systemd template unit
@@ -39,6 +40,7 @@ sudo python3 systemd.py install \
 ```
 
 **Required Arguments:**
+
 - `--acme-domain` - Your domain for SSL certificates (required on fresh install)
 - `--acme-email` - Email for Let's Encrypt notifications (required on fresh install)
 
@@ -53,6 +55,7 @@ sudo python3 systemd.py install \
 ```
 
 **Optional Arguments:**
+
 - `--data-base-dir` - Application data directory (default: `/srv/appdata`)
 - `--proj-base-dir` - Compose projects directory (default: `/srv/compose`)
 - `--acme-server` - ACME server URL (default: Let's Encrypt production)
@@ -75,12 +78,14 @@ sudo python3 systemd.py install \
 ### 1. Command-Line Tools
 
 **`/usr/local/bin/compose`** - Docker Compose wrapper
+
 - Automatic `.env` file detection
 - Sensible defaults for common commands
 - Hyphenated path support
 - Permissions: 755 (executable by all)
 
 **`/usr/local/bin/composectl`** - Service controller
+
 - Systemctl wrapper for docker-compose@ services
 - Colored output
 - Batch operations support
@@ -89,12 +94,14 @@ sudo python3 systemd.py install \
 ### 2. Systemd Configuration
 
 **`/etc/systemd/system/docker-compose@.service`** - Template unit
+
 - Systemd template for Docker Compose projects
 - Manages service lifecycle
 - Supports dependencies and ordering
 - Permissions: 644 (readable by all, writable by root)
 
 **`/etc/systemd/system/docker-compose.env`** - Global environment
+
 - Environment variables for all services
 - ACME configuration
 - Data and project directories
@@ -103,6 +110,7 @@ sudo python3 systemd.py install \
 ### 3. Directory Structure
 
 **`/etc/systemd/system/docker-compose@*.service.d/`** - Drop-in directories
+
 - Created for each service with dependencies
 - Contains `dependencies.conf` files
 - Defines service relationships
@@ -154,6 +162,7 @@ cp .env .env.local
 ### 4. Set Up Secrets
 
 **Traefik (Cloudflare API token):**
+
 ```bash
 cd /srv/compose/panel
 mkdir -p secret
@@ -162,6 +171,7 @@ chmod 600 secret/cf_dns.secret
 ```
 
 **Database passwords:**
+
 ```bash
 cd /srv/compose/database
 echo "MONGO_INITDB_ROOT_PASSWORD=your_password" > env/mongodb.env.local
@@ -202,6 +212,7 @@ composectl list
 ### Adding Dependencies
 
 **Add hard dependency (requires):**
+
 ```bash
 sudo python3 systemd.py deps add <service> <dependency> requires
 ```
@@ -209,6 +220,7 @@ sudo python3 systemd.py deps add <service> <dependency> requires
 Service won't start if dependency fails.
 
 **Add soft dependency (wants):**
+
 ```bash
 sudo python3 systemd.py deps add <service> <dependency> wants
 ```
@@ -216,6 +228,7 @@ sudo python3 systemd.py deps add <service> <dependency> wants
 Service starts even if dependency fails.
 
 **Examples:**
+
 ```bash
 # GenAI OpenWebUI requires database
 sudo python3 systemd.py deps add genai-openwebui database requires
@@ -241,6 +254,7 @@ python3 systemd.py deps list genai-openwebui
 ```
 
 Output shows:
+
 - Requires: Hard dependencies
 - Wants: Soft dependencies
 - After: Ordering dependencies
@@ -285,6 +299,7 @@ sudo python3 systemd.py install \
 ```
 
 Reinstalling:
+
 - Updates `compose` and `composectl` scripts
 - Updates systemd template unit
 - Updates global environment (if arguments provided)
@@ -327,23 +342,27 @@ sudo systemctl daemon-reload
 ### Installation Fails
 
 **Check Python version:**
+
 ```bash
 python3 --version
 # Should be 3.6+
 ```
 
 **Verify sudo access:**
+
 ```bash
 sudo -v
 # Should not prompt for password if recently authenticated
 ```
 
 **Check disk space:**
+
 ```bash
 df -h /usr/local/bin /etc/systemd/system
 ```
 
 **View installation errors:**
+
 ```bash
 # Run install again and watch output
 sudo python3 systemd.py install --acme-domain test.com --acme-email test@test.com

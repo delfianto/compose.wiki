@@ -6,17 +6,17 @@ Complete reference of all ports used by services in the Docker Compose orchestra
 
 These ports are exposed on the host machine and accessible from outside:
 
-| Port | Protocol | Service | Purpose | Access Level |
-|------|----------|---------|---------|--------------|
-| **80** | TCP | Traefik | HTTP (redirects to HTTPS) | Public |
-| **443** | TCP | Traefik | HTTPS (SSL/TLS) | Public |
-| **8080** | TCP | Traefik | Dashboard (if enabled) | Internal only |
-| **32400** | TCP | Plex | Main web interface | Public/LAN |
-| **1900** | UDP | Plex | DLNA discovery | LAN only |
-| **3005** | TCP | Plex | Companion remote | LAN only |
-| **5353** | UDP | Plex | Bonjour/Avahi discovery | LAN only |
-| **8324** | TCP | Plex | Roku control | LAN only |
-| **32410-32414** | UDP | Plex | GDM network discovery | LAN only |
+| Port            | Protocol | Service | Purpose                   | Access Level  |
+| --------------- | -------- | ------- | ------------------------- | ------------- |
+| **80**          | TCP      | Traefik | HTTP (redirects to HTTPS) | Public        |
+| **443**         | TCP      | Traefik | HTTPS (SSL/TLS)           | Public        |
+| **8080**        | TCP      | Traefik | Dashboard (if enabled)    | Internal only |
+| **32400**       | TCP      | Plex    | Main web interface        | Public/LAN    |
+| **1900**        | UDP      | Plex    | DLNA discovery            | LAN only      |
+| **3005**        | TCP      | Plex    | Companion remote          | LAN only      |
+| **5353**        | UDP      | Plex    | Bonjour/Avahi discovery   | LAN only      |
+| **8324**        | TCP      | Plex    | Roku control              | LAN only      |
+| **32410-32414** | UDP      | Plex    | GDM network discovery     | LAN only      |
 
 ## Internal Ports (Container-to-Container)
 
@@ -24,48 +24,49 @@ These ports are only accessible within Docker networks:
 
 ### Core Infrastructure (proxy network)
 
-| Port | Service | Purpose | Network |
-|------|---------|---------|---------|
-| 80 | Traefik | HTTP routing | proxy |
-| 443 | Traefik | HTTPS routing | proxy |
-| 8080 | Traefik | Dashboard/API | proxy |
-| 9000 | Portainer | Web UI | proxy |
-| 8000 | Portainer | Edge agent | proxy |
-| 3000 | Homepage | Dashboard | proxy |
+| Port | Service   | Purpose       | Network |
+| ---- | --------- | ------------- | ------- |
+| 80   | Traefik   | HTTP routing  | proxy   |
+| 443  | Traefik   | HTTPS routing | proxy   |
+| 8080 | Traefik   | Dashboard/API | proxy   |
+| 9000 | Portainer | Web UI        | proxy   |
+| 8000 | Portainer | Edge agent    | proxy   |
+| 3000 | Homepage  | Dashboard     | proxy   |
 
 ### Database Stack (database network)
 
-| Port | Service | Purpose | Network |
-|------|---------|---------|---------|
-| 27017 | MongoDB | Database server | database |
-| 5432 | PostgreSQL | Database server | database |
-| 6333 | Qdrant | HTTP API | database, genai |
-| 6334 | Qdrant | gRPC API | database, genai |
+| Port  | Service    | Purpose         | Network         |
+| ----- | ---------- | --------------- | --------------- |
+| 27017 | MongoDB    | Database server | database        |
+| 5432  | PostgreSQL | Database server | database        |
+| 6333  | Qdrant     | HTTP API        | database, genai |
+| 6334  | Qdrant     | gRPC API        | database, genai |
 
 ### AI/ML Services (genai network)
 
-| Port | Service | Purpose | Network |
-|------|---------|---------|---------|
-| 11434 | Ollama | LLM API | genai |
-| 8080 | Open WebUI | Web interface | genai, proxy |
-| 3000 | LibreChat | Web interface | genai, proxy |
-| 8080 | Text Embeddings | Embedding API | genai |
-| 7801 | SwarmUI | Web interface | genai, proxy |
-| 3000 | RisuAI | Web interface | genai, proxy |
+| Port  | Service         | Purpose       | Network      |
+| ----- | --------------- | ------------- | ------------ |
+| 11434 | Ollama          | LLM API       | genai        |
+| 8080  | Open WebUI      | Web interface | genai, proxy |
+| 3000  | LibreChat       | Web interface | genai, proxy |
+| 8080  | Text Embeddings | Embedding API | genai        |
+| 7801  | SwarmUI         | Web interface | genai, proxy |
+| 3000  | RisuAI          | Web interface | genai, proxy |
 
 ### Media Services
 
-| Port | Service | Purpose | Network |
-|------|---------|---------|---------|
-| 32400 | Plex | Web interface | proxy |
-| 8181 | Tautulli | Web interface | proxy |
-| 9999 | StashApp | Web interface | proxy |
+| Port  | Service  | Purpose       | Network |
+| ----- | -------- | ------------- | ------- |
+| 32400 | Plex     | Web interface | proxy   |
+| 8181  | Tautulli | Web interface | proxy   |
+| 9999  | StashApp | Web interface | proxy   |
 
 ## Port Conflicts
 
 ### Common Conflicts
 
 **Port 3000** - Used by multiple services:
+
 - Homepage
 - LibreChat
 - RisuAI
@@ -73,6 +74,7 @@ These ports are only accessible within Docker networks:
 **Solution**: Services on separate networks or mapped to different host ports.
 
 **Port 8080** - Used by multiple services:
+
 - Traefik Dashboard
 - Open WebUI
 - Text Embeddings
@@ -98,10 +100,12 @@ docker pps
 For external access, forward these ports from your router:
 
 **Minimal Setup** (recommended):
+
 - **80** → Server IP:80 (HTTP, redirects to HTTPS)
 - **443** → Server IP:443 (HTTPS, all services)
 
 **Plex Direct Access** (optional):
+
 - **32400** → Server IP:32400 (Plex direct)
 
 **Security Note**: With Traefik + Cloudflare DNS, you don't need to forward any ports!
@@ -112,19 +116,19 @@ For external access, forward these ports from your router:
 
 All services accessible via subdomains through Traefik:
 
-| URL | Service | Internal Port |
-|-----|---------|---------------|
-| https://yourdomain.com | Homepage | 3000 |
-| https://traefik.yourdomain.com | Traefik Dashboard | 8080 |
-| https://portainer.yourdomain.com | Portainer | 9000 |
-| https://openwebui.yourdomain.com | Open WebUI | 8080 |
-| https://chat.yourdomain.com | LibreChat | 3000 |
-| https://swarm.yourdomain.com | SwarmUI | 7801 |
-| https://risu.yourdomain.com | RisuAI | 3000 |
-| https://qdrant.yourdomain.com | Qdrant | 6333 |
-| https://plex.yourdomain.com | Plex | 32400 |
-| https://tautulli.yourdomain.com | Tautulli | 8181 |
-| https://stash.yourdomain.com | StashApp | 9999 |
+| URL                              | Service           | Internal Port |
+| -------------------------------- | ----------------- | ------------- |
+| https://yourdomain.com           | Homepage          | 3000          |
+| https://traefik.yourdomain.com   | Traefik Dashboard | 8080          |
+| https://portainer.yourdomain.com | Portainer         | 9000          |
+| https://openwebui.yourdomain.com | Open WebUI        | 8080          |
+| https://chat.yourdomain.com      | LibreChat         | 3000          |
+| https://swarm.yourdomain.com     | SwarmUI           | 7801          |
+| https://risu.yourdomain.com      | RisuAI            | 3000          |
+| https://qdrant.yourdomain.com    | Qdrant            | 6333          |
+| https://plex.yourdomain.com      | Plex              | 32400         |
+| https://tautulli.yourdomain.com  | Tautulli          | 8181          |
+| https://stash.yourdomain.com     | StashApp          | 9999          |
 
 ### Direct Access (Internal Network)
 
@@ -190,6 +194,7 @@ mongodb://mongodb:27017/dbname
 ### Host Firewall (iptables/ufw)
 
 **Allow only Traefik**:
+
 ```bash
 # UFW
 sudo ufw allow 80/tcp
@@ -201,6 +206,7 @@ sudo iptables -A INPUT -p tcp --dport 443 -j ACCEPT
 ```
 
 **Block database ports from external**:
+
 ```bash
 # UFW
 sudo ufw deny 27017/tcp  # MongoDB
@@ -216,6 +222,7 @@ sudo iptables -A INPUT -p tcp --dport 6333 -j DROP
 ### Docker Network Isolation
 
 Internal networks automatically block external access:
+
 - `database` network - Internal only
 - `genai` network - Internal only
 - `metrics` network - Internal only
@@ -226,6 +233,7 @@ Only `proxy` network can be accessed externally (via Traefik).
 ## Port Security Best Practices
 
 ✅ **DO**:
+
 - Expose only ports 80/443 externally
 - Use Traefik for all web services
 - Keep databases on internal networks
@@ -233,6 +241,7 @@ Only `proxy` network can be accessed externally (via Traefik).
 - Monitor port access with fail2ban
 
 ❌ **DON'T**:
+
 - Expose database ports to internet
 - Use default ports for sensitive services
 - Allow unauthenticated access
@@ -259,24 +268,28 @@ ports:
 ### Cannot Connect to Service
 
 **Check service is running**:
+
 ```bash
 docker ps | grep service-name
 sudo composectl status service
 ```
 
 **Check port mapping**:
+
 ```bash
 docker ps --format "table {{.Names}}\t{{.Ports}}"
 docker port container-name
 ```
 
 **Check firewall**:
+
 ```bash
 sudo ufw status
 sudo iptables -L -n
 ```
 
 **Check network**:
+
 ```bash
 docker network inspect proxy
 docker inspect container-name --format='{{.NetworkSettings.Networks}}'
@@ -285,15 +298,17 @@ docker inspect container-name --format='{{.NetworkSettings.Networks}}'
 ### Service Responds on Wrong Port
 
 **Check Traefik labels**:
+
 ```yaml
 labels:
-  - "traefik.http.services.myservice.loadbalancer.server.port=8080"
+    - "traefik.http.services.myservice.loadbalancer.server.port=8080"
 ```
 
 **Check compose port mapping**:
+
 ```yaml
 ports:
-  - "8080:80"  # host:container
+    - "8080:80" # host:container
 ```
 
 ## Dynamic Port Assignment
@@ -379,6 +394,7 @@ Avoid using these well-known ports:
 ---
 
 **Related Pages:**
+
 - [Network Topology](Network-Topology) - Network architecture
 - [Core Infrastructure](Core-Infrastructure) - Traefik configuration
 - [Security Best Practices](Security-Best-Practices) - Port security

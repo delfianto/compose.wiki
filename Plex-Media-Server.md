@@ -7,6 +7,7 @@ Plex Media Server with Tautulli analytics for streaming your personal media libr
 **Services**: `plex` (`/srv/compose/plex`)
 
 The Plex stack provides two integrated services:
+
 - **Plex Media Server** - Stream movies, TV shows, music, and photos
 - **Tautulli** - Analytics and monitoring for Plex activity
 
@@ -19,6 +20,7 @@ Both services use LinuxServer.io container images and integrate with Traefik for
 **Purpose**: Personal media streaming server with apps for all platforms
 
 **Features:**
+
 - **Media Organization** - Automatic metadata fetching and organization
 - **Multi-Platform** - Apps for web, mobile, TV, game consoles
 - **GPU Transcoding** - Hardware-accelerated video transcoding (NVIDIA)
@@ -28,6 +30,7 @@ Both services use LinuxServer.io container images and integrate with Traefik for
 - **Plugins** - Extend functionality with channels and agents
 
 **Access:**
+
 - Web UI: `https://plex.${TRAEFIK_ACME_DOMAIN}`
 - Direct: `http://localhost:32400/web`
 - Plex Apps: Search "your server name" in app
@@ -37,6 +40,7 @@ Both services use LinuxServer.io container images and integrate with Traefik for
 **Purpose**: Monitoring and analytics for Plex Media Server
 
 **Features:**
+
 - **Activity Monitoring** - See who's watching what in real-time
 - **Play History** - Detailed history of all media plays
 - **Statistics** - Most watched, popular content, user activity
@@ -45,6 +49,7 @@ Both services use LinuxServer.io container images and integrate with Traefik for
 - **User Management** - Track individual user statistics
 
 **Access:**
+
 - Web UI: `https://tautulli.${TRAEFIK_ACME_DOMAIN}`
 - Direct: `http://localhost:8181`
 
@@ -53,11 +58,13 @@ Both services use LinuxServer.io container images and integrate with Traefik for
 ### Hardware
 
 **Minimum:**
+
 - CPU: 4 cores (for software transcoding)
 - RAM: 4 GB
 - Storage: Space for your media library
 
 **Recommended:**
+
 - CPU: 6+ cores
 - RAM: 8+ GB
 - GPU: NVIDIA GPU for hardware transcoding
@@ -66,18 +73,21 @@ Both services use LinuxServer.io container images and integrate with Traefik for
 ### GPU Transcoding
 
 **Benefits:**
+
 - 10-20x faster than CPU transcoding
 - Lower CPU usage
 - Support more simultaneous streams
 - Better quality at same bitrate
 
 **Requirements:**
+
 - NVIDIA GPU (most GTX/RTX cards supported)
 - NVIDIA drivers on host
 - NVIDIA Container Toolkit installed
 - Plex Pass subscription (for hardware transcoding)
 
 **Supported GPUs:**
+
 - GTX 10-series and newer
 - RTX 20, 30, 40-series
 - Quadro cards
@@ -152,8 +162,8 @@ See: [Plex Media Naming Guide](https://support.plex.tv/articles/naming-and-organ
 ### Network Configuration
 
 - **Ports**:
-  - Plex: 32400 (main), additional ports for discovery/DLNA
-  - Tautulli: 8181
+    - Plex: 32400 (main), additional ports for discovery/DLNA
+    - Tautulli: 8181
 - **Networks**: `proxy` (for Traefik)
 - **GPU**: Mounted as `/dev/dri` for hardware transcoding
 
@@ -198,41 +208,44 @@ sudo composectl enable plex
 1. Navigate to `http://localhost:32400/web`
 2. Sign in with Plex account (or create one)
 3. Complete setup wizard:
-   - Name your server
-   - Configure remote access (optional)
-   - Add media libraries:
-     - Type: Movies, TV Shows, Music, or Photos
-     - Folder: `/media/Movies`, `/media/TV Shows`, etc.
-     - Agent: Plex Movie, TheTVDB, or Plex Music
+    - Name your server
+    - Configure remote access (optional)
+    - Add media libraries:
+        - Type: Movies, TV Shows, Music, or Photos
+        - Folder: `/media/Movies`, `/media/TV Shows`, etc.
+        - Agent: Plex Movie, TheTVDB, or Plex Music
 4. Enable hardware transcoding:
-   - Settings → Transcoder
-   - Check "Use hardware acceleration when available"
-   - Save changes
+    - Settings → Transcoder
+    - Check "Use hardware acceleration when available"
+    - Save changes
 
 **Tautulli:**
 
 1. Navigate to `http://localhost:8181`
 2. Complete setup wizard:
-   - Select Plex server (should auto-detect)
-   - Verify connection
-   - Configure notification options
+    - Select Plex server (should auto-detect)
+    - Verify connection
+    - Configure notification options
 3. Configure settings:
-   - Enable activity tracking
-   - Set up notifications (optional)
+    - Enable activity tracking
+    - Set up notifications (optional)
 
 ## Usage
 
 ### Managing Media
 
 **Adding Content:**
+
 1. Copy media files to appropriate directory (Movies, TV Shows, etc.)
 2. Follow naming conventions
 3. Plex automatically scans and adds (or manual scan in UI)
 
 **Manual Library Scan:**
+
 - Settings → Manage → Libraries → [Library] → Scan Library Files
 
 **Fix Metadata:**
+
 - If wrong match, click "..." → "Fix Match"
 - Search for correct title
 - Select and apply
@@ -240,35 +253,42 @@ sudo composectl enable plex
 ### Hardware Transcoding
 
 **Enable in Plex:**
+
 1. Settings → Transcoder
 2. Check "Use hardware acceleration when available"
 3. Save
 
 **Verify it's working:**
+
 - Play a video that requires transcoding (e.g., 4K to 1080p)
 - Check GPU usage: `nvidia-smi`
 - Look for ffmpeg process using GPU
 - Tautulli shows "hw" in stream info
 
 **Transcoding Formats:**
+
 - Decode: H.264, HEVC (H.265), VP9, MPEG-2
 - Encode: H.264, HEVC
 
 ### Tautulli Monitoring
 
 **Real-Time Activity:**
+
 - Home → Activity
 - See current streams, bandwidth, transcoding status
 
 **History:**
+
 - History → Play history
 - Filter by user, media type, date range
 
 **Statistics:**
+
 - Libraries → Stats
 - Most watched, play counts, user activity
 
 **Notifications:**
+
 - Settings → Notification Agents
 - Configure Discord, email, webhooks
 - Set triggers: "User starts streaming", "Server goes down", etc.
@@ -278,16 +298,19 @@ sudo composectl enable plex
 ### Plex Remote Access
 
 **Setup:**
+
 1. Plex Settings → Remote Access
 2. Click "Enable Remote Access"
 3. Plex automatically configures (if possible)
 
 **Manual Port Forwarding:**
+
 - Forward port 32400 to your server IP
 - Enable in Plex settings
 - Verify with "Check connectivity"
 
 **Secure Alternative:**
+
 - Use Traefik reverse proxy (already configured)
 - Access via: `https://plex.yourdomain.com`
 - No port forwarding needed
@@ -295,12 +318,14 @@ sudo composectl enable plex
 ### Sharing Libraries
 
 **Managed Users:**
+
 - Settings → Users → Invite Friend
 - Enter email address
 - Select libraries to share
 - Set restrictions (if desired)
 
 **Home Users:**
+
 - Shared within Plex Home
 - No separate account needed
 - Settings → Users → Create Home User
@@ -310,15 +335,18 @@ sudo composectl enable plex
 ### Transcoding Performance
 
 **GPU Transcoding** (recommended):
+
 - Enable hardware acceleration in Plex
 - Reduces CPU usage by 90%+
 - Supports multiple concurrent streams
 
 **Optimize Settings:**
+
 - Settings → Transcoder → Transcoder quality: "Automatic"
 - Temporary transcode directory: Fast SSD if possible
 
 **Monitor Performance:**
+
 ```bash
 # GPU usage
 watch -n 1 nvidia-smi
@@ -333,14 +361,17 @@ docker logs plex | grep -i transcode
 ### Storage Optimization
 
 **Database Maintenance:**
+
 - Settings → Scheduled Tasks → "Optimize Database"
 - Run weekly for best performance
 
 **Transcode Location:**
+
 - Use fast SSD for `${DATA_DIR}/plex/transcode`
 - Cleared automatically after streams end
 
 **Media Format:**
+
 - Direct Play (no transcoding) is fastest
 - H.264/HEVC in MP4/MKV containers
 - Match client capabilities when possible
@@ -369,6 +400,7 @@ sudo composectl restart plex
 ### Media Not Appearing
 
 **Solutions:**
+
 - Verify file permissions: `ls -la ${FILE_DIR}`
 - Check naming matches Plex conventions
 - Manual library scan: Settings → Libraries → Scan
@@ -392,6 +424,7 @@ nvidia-smi
 ### Remote Access Not Working
 
 **Solutions:**
+
 - Check Traefik is running: `docker ps | grep traefik`
 - Verify DNS points to your server
 - Check firewall allows ports 80/443

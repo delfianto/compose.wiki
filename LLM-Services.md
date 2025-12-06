@@ -32,18 +32,22 @@ Ollama is the core inference engine that runs large language models locally with
 ### Configuration
 
 **Ports:**
+
 - 11434 - HTTP API (internal genai network)
 
 **GPU:**
+
 - Requires NVIDIA GPU with 4GB+ VRAM minimum
 - 8GB+ recommended for 7B models
 - 16GB+ for 13B models
 
 **Storage:**
+
 - Models: `${DATA_DIR}/ollama/models`
 - Typical model size: 4-10 GB each
 
 **Environment** (`.env.local`):
+
 ```bash
 UID=1000
 GID=1000
@@ -67,6 +71,7 @@ composectl logs -f genai-ollama
 ### Model Management
 
 **Pull models:**
+
 ```bash
 # Recommended 7B models (8GB VRAM)
 docker exec ollama ollama pull llama2:7b
@@ -83,16 +88,19 @@ docker exec ollama ollama pull codellama:34b
 ```
 
 **List models:**
+
 ```bash
 docker exec ollama ollama list
 ```
 
 **Remove models:**
+
 ```bash
 docker exec ollama ollama rm model-name:tag
 ```
 
 **Test model directly:**
+
 ```bash
 docker exec -it ollama ollama run llama2:7b
 # Type your prompt and press Enter
@@ -101,23 +109,25 @@ docker exec -it ollama ollama run llama2:7b
 
 ### Popular Models
 
-| Model | Size | VRAM | Best For |
-|-------|------|------|----------|
-| llama2:7b | 3.8GB | 6GB | General purpose, balanced |
-| mistral:7b | 4.1GB | 6GB | Fast, high quality |
-| phi:2.7b | 1.6GB | 4GB | Small, efficient |
-| codellama:7b | 3.8GB | 6GB | Code generation |
-| neural-chat:7b | 4.1GB | 6GB | Conversations |
-| dolphin-mistral:7b | 4.1GB | 6GB | Creative, uncensored |
+| Model              | Size  | VRAM | Best For                  |
+| ------------------ | ----- | ---- | ------------------------- |
+| llama2:7b          | 3.8GB | 6GB  | General purpose, balanced |
+| mistral:7b         | 4.1GB | 6GB  | Fast, high quality        |
+| phi:2.7b           | 1.6GB | 4GB  | Small, efficient          |
+| codellama:7b       | 3.8GB | 6GB  | Code generation           |
+| neural-chat:7b     | 4.1GB | 6GB  | Conversations             |
+| dolphin-mistral:7b | 4.1GB | 6GB  | Creative, uncensored      |
 
 ### API Usage
 
 **OpenAI-compatible endpoint:**
+
 ```
 http://ollama:11434/v1/
 ```
 
 **Python example:**
+
 ```python
 import requests
 
@@ -132,6 +142,7 @@ print(response.json()['response'])
 ```
 
 **cURL example:**
+
 ```bash
 curl http://localhost:11434/api/generate -d '{
   "model": "llama2:7b",
@@ -163,14 +174,17 @@ Open WebUI provides a modern, ChatGPT-like interface for interacting with local 
 **Access:** `https://openwebui.${TRAEFIK_ACME_DOMAIN}`
 
 **Dependencies:**
+
 - Ollama (for LLM inference)
 - Database (MongoDB/PostgreSQL for user data)
 
 **Storage:**
+
 - User data: `${DATA_DIR}/openwebui`
 - Uploaded files: `${DATA_DIR}/openwebui/uploads`
 
 **Environment** (`env/openwebui.env`):
+
 ```bash
 OLLAMA_BASE_URL=http://ollama:11434
 WEBUI_AUTH=true
@@ -203,17 +217,20 @@ composectl status genai-openwebui
 ### Features
 
 **RAG (Document Upload):**
+
 1. Click document icon in chat
 2. Upload PDF, TXT, MD files
 3. Ask questions about uploaded content
 4. Requires embedding service (TEI)
 
 **Model Management:**
+
 - Switch models mid-conversation
 - Compare responses from different models
 - Configure model parameters (temperature, top_p)
 
 **User Management:**
+
 - Admin can create/delete users
 - User roles and permissions
 - Personal chat history per user
@@ -240,10 +257,12 @@ LibreChat is a more advanced chat platform with conversation branching, prompt e
 **Access:** `https://librechat.${TRAEFIK_ACME_DOMAIN}`
 
 **Dependencies:**
+
 - Ollama (for local models)
 - Database (MongoDB for conversations)
 
 **Environment:**
+
 ```bash
 ENDPOINTS=ollama
 OLLAMA_BASE_URL=http://ollama:11434
@@ -311,12 +330,14 @@ Use: Open WebUI + Ollama (dolphin-mistral:7b or neural-chat:7b)
 ### GPU Memory Management
 
 **Check VRAM usage:**
+
 ```bash
 nvidia-smi
 watch -n 1 nvidia-smi  # Real-time monitoring
 ```
 
 **Optimize VRAM:**
+
 - Close unused models in Ollama
 - Use lower quantization (Q4 instead of Q8)
 - Reduce context window size
@@ -325,17 +346,20 @@ watch -n 1 nvidia-smi  # Real-time monitoring
 ### Model Selection by VRAM
 
 **4GB VRAM:**
+
 - phi:2.7b
 - tinyllama:1.1b
 - llama2:7b-q4_0 (quantized)
 
 **8GB VRAM:**
+
 - llama2:7b
 - mistral:7b
 - codellama:7b
 - neural-chat:7b
 
 **16GB+ VRAM:**
+
 - llama2:13b
 - codellama:34b
 - mixtral:8x7b
@@ -343,6 +367,7 @@ watch -n 1 nvidia-smi  # Real-time monitoring
 ### Inference Speed
 
 Factors affecting speed:
+
 - GPU compute capability
 - Model size (smaller = faster)
 - Quantization level
@@ -350,6 +375,7 @@ Factors affecting speed:
 - Batch size
 
 Typical performance (RTX 4090):
+
 - 7B model: 50-100 tokens/sec
 - 13B model: 30-50 tokens/sec
 - 34B model: 15-25 tokens/sec
@@ -425,12 +451,14 @@ sudo composectl restart genai-ollama
 ### Slow Responses
 
 **Causes:**
+
 - Model running on CPU (GPU not detected)
 - Insufficient VRAM (swapping to RAM)
 - Large context window
 - Model too large for GPU
 
 **Solutions:**
+
 - Verify GPU with `docker smi`
 - Use smaller model or lower quantization
 - Reduce context window in UI settings

@@ -9,11 +9,13 @@ A production-ready, modular collection of Docker Compose files and management to
 ## Key Services
 
 ### Core Infrastructure
+
 - **Traefik** - Reverse proxy with automatic SSL/TLS (Let's Encrypt + Cloudflare)
 - **Portainer** - Docker container management UI
 - **Homepage** - Unified dashboard for all services
 
 ### AI/ML Stack
+
 - **Ollama** - Local LLM inference engine
 - **Open WebUI** - Modern web interface for LLMs
 - **LibreChat** - Advanced chat application
@@ -22,11 +24,13 @@ A production-ready, modular collection of Docker Compose files and management to
 - **RisuAI** - Character AI and roleplay platform
 
 ### Database Layer
+
 - **MongoDB** - NoSQL document database
 - **PostgreSQL + pgvector** - SQL database with vector embeddings
 - **Qdrant** - Specialized vector database with GPU support
 
 ### Media Services
+
 - **Plex Media Server** - Media streaming with GPU transcoding
 - **Tautulli** - Plex analytics and monitoring
 - **StashApp** - Personal media server and manager
@@ -44,28 +48,33 @@ A production-ready, modular collection of Docker Compose files and management to
 ## Quick Navigation
 
 ### 🚀 New Users Start Here
+
 1. [Prerequisites](Prerequisites) - System requirements and dependencies
 2. [Quick Start](Quick-Start) - Get up and running in 5 minutes
 3. [Domain & SSL Setup](Domain-and-SSL-Setup) - Configure SSL certificates
 4. [Configuration Guide](Configuration-Guide) - Environment and secrets management
 
 ### 📚 Core Documentation
+
 - [Architecture Overview](Architecture-Overview) - System design and network topology
 - [Systemd Integration](Systemd-Integration) - Why systemd and how it works
 - [Configuration Management](Configuration-Management) - `.env` files and override patterns
 
 ### 🛠️ Service Documentation
+
 - [Core Infrastructure](Core-Infrastructure) - Traefik, Portainer, Homepage
 - [Database Stack](Database-Stack) - MongoDB, PostgreSQL, Qdrant
 - [GenAI Services](GenAI-Overview) - AI/ML service stack
 - [Media Services](Plex-Media-Server) - Plex and StashApp
 
 ### 🔧 System Management
+
 - [Service Management](Service-Management) - Using `composectl` to manage services
 - [Docker Compose Wrapper](Docker-Compose-Wrapper) - Enhanced `compose` command
 - [Docker CLI Plugins](Docker-CLI-Plugins) - Custom Docker extensions
 
 ### 📖 Operations & Reference
+
 - [Troubleshooting](Troubleshooting) - Common issues and solutions
 - [Environment Variables](Environment-Variables) - Complete variable reference
 - [Port Reference](Port-Reference) - Service ports and endpoints

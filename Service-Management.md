@@ -26,6 +26,7 @@ See: [Installation and Deployment](Installation-and-Deployment)
 ### Service Control Commands (Require Sudo)
 
 **Start Services:**
+
 ```bash
 sudo composectl start <service> [service2 ...]
 
@@ -36,6 +37,7 @@ sudo composectl start genai-openwebui
 ```
 
 **Stop Services:**
+
 ```bash
 sudo composectl stop <service> [service2 ...]
 
@@ -45,6 +47,7 @@ sudo composectl stop panel database
 ```
 
 **Restart Services:**
+
 ```bash
 sudo composectl restart <service> [service2 ...]
 
@@ -54,6 +57,7 @@ sudo composectl restart database genai-ollama genai-openwebui
 ```
 
 **Enable Auto-Start (Boot):**
+
 ```bash
 sudo composectl enable <service> [service2 ...]
 
@@ -63,6 +67,7 @@ sudo composectl enable genai-ollama genai-openwebui
 ```
 
 **Disable Auto-Start:**
+
 ```bash
 sudo composectl disable <service> [service2 ...]
 
@@ -74,6 +79,7 @@ sudo composectl disable plex stash
 ### Status Commands (No Sudo Required)
 
 **Check Service Status:**
+
 ```bash
 composectl status <service> [service2 ...]
 
@@ -83,6 +89,7 @@ composectl status database genai-ollama
 ```
 
 **Check If Service Is Active:**
+
 ```bash
 composectl is-active <service> [service2 ...]
 
@@ -92,6 +99,7 @@ composectl is-active database genai-ollama genai-openwebui
 ```
 
 **Check If Service Is Enabled:**
+
 ```bash
 composectl is-enabled <service> [service2 ...]
 
@@ -101,6 +109,7 @@ composectl is-enabled database
 ```
 
 **List All Docker Compose Services:**
+
 ```bash
 composectl list
 
@@ -110,6 +119,7 @@ composectl list
 ### Log Viewing
 
 **View Logs:**
+
 ```bash
 composectl logs <service> [service2 ...]
 
@@ -120,6 +130,7 @@ composectl logs genai-ollama genai-openwebui
 ```
 
 **Follow Logs (Real-Time):**
+
 ```bash
 composectl logs -f <service>
 composectl logs --follow <service>
@@ -130,6 +141,7 @@ composectl logs --follow genai-ollama
 ```
 
 **Limit Log Lines:**
+
 ```bash
 composectl logs -n <lines> <service>
 composectl logs --lines=<lines> <service>
@@ -140,6 +152,7 @@ composectl logs --lines=100 database
 ```
 
 **Time-Based Filtering:**
+
 ```bash
 composectl logs --since <time> <service>
 composectl logs --until <time> <service>
@@ -151,6 +164,7 @@ composectl logs --until "30 minutes ago" genai-ollama
 ```
 
 **Combined Options:**
+
 ```bash
 composectl logs -f -n 100 --since "10 minutes ago" panel
 ```
@@ -160,11 +174,13 @@ composectl logs -f -n 100 --since "10 minutes ago" panel
 Services follow the pattern `docker-compose@<instance>.service`:
 
 **Directory-Based Naming:**
+
 - `panel` → `/srv/compose/panel`
 - `database` → `/srv/compose/database`
 - `plex` → `/srv/compose/plex`
 
 **Hyphenated Names (Nested Directories):**
+
 - `genai-ollama` → `/srv/compose/genai/ollama`
 - `genai-openwebui` → `/srv/compose/genai/openwebui`
 - `genai-embedding` → `/srv/compose/genai/embedding`
@@ -283,6 +299,7 @@ sudo composectl enable panel database genai-ollama genai-openwebui
 Create systemd targets for related services:
 
 **File**: `/etc/systemd/system/docker-compose-genai.target`
+
 ```ini
 [Unit]
 Description=All GenAI Services
@@ -296,6 +313,7 @@ WantedBy=multi-user.target
 ```
 
 **Usage:**
+
 ```bash
 sudo systemctl enable docker-compose-genai.target
 sudo systemctl start docker-compose-genai.target
@@ -320,6 +338,7 @@ composectl stop database      # Requires sudo, will prompt
 ### Service Name Completion
 
 Tab completion (if bash-completion is installed):
+
 ```bash
 composectl start gen<TAB>     # Completes to genai-*
 composectl status pan<TAB>    # Completes to panel
@@ -345,6 +364,7 @@ composectl list                       systemctl list-units 'docker-compose@*'
 ```
 
 **When to use systemctl:**
+
 - Advanced systemctl features not wrapped by composectl
 - Scripting with specific systemctl options
 - Debugging systemd-specific issues

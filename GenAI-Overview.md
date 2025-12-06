@@ -16,14 +16,14 @@ All services are designed for local deployment with GPU acceleration, ensuring p
 
 ## Services Summary
 
-| Service | Purpose | GPU | Port | Domain |
-|---------|---------|-----|------|--------|
-| Ollama | LLM inference engine | Yes | 11434 | - |
-| Open WebUI | ChatGPT-like interface | No | 8080 | openwebui.domain.com |
-| LibreChat | Advanced chat platform | No | 3000 | librechat.domain.com |
-| TEI | Text embeddings API | Yes | 8081 | - |
-| SwarmUI | Image generation UI | Yes | 7801 | swarmui.domain.com |
-| RisuAI | Character AI platform | No | 5000 | risuai.domain.com |
+| Service    | Purpose                | GPU | Port  | Domain               |
+| ---------- | ---------------------- | --- | ----- | -------------------- |
+| Ollama     | LLM inference engine   | Yes | 11434 | -                    |
+| Open WebUI | ChatGPT-like interface | No  | 8080  | openwebui.domain.com |
+| LibreChat  | Advanced chat platform | No  | 3000  | librechat.domain.com |
+| TEI        | Text embeddings API    | Yes | 8081  | -                    |
+| SwarmUI    | Image generation UI    | Yes | 7801  | swarmui.domain.com   |
+| RisuAI     | Character AI platform  | No  | 5000  | risuai.domain.com    |
 
 ## Architecture
 
@@ -79,13 +79,13 @@ All services are designed for local deployment with GPU acceleration, ensuring p
 
 ### What Each Service Needs
 
-| Service | VRAM Usage | Model Examples |
-|---------|------------|----------------|
-| Ollama (7B) | 4-6 GB | llama2:7b, mistral:7b |
-| Ollama (13B) | 8-12 GB | llama2:13b, codellama:13b |
-| Ollama (70B) | 40+ GB | llama2:70b (multi-GPU) |
-| TEI | 2-4 GB | BAAI/bge-large-en-v1.5 |
-| SwarmUI | 6-10 GB | Stable Diffusion XL |
+| Service      | VRAM Usage | Model Examples            |
+| ------------ | ---------- | ------------------------- |
+| Ollama (7B)  | 4-6 GB     | llama2:7b, mistral:7b     |
+| Ollama (13B) | 8-12 GB    | llama2:13b, codellama:13b |
+| Ollama (70B) | 40+ GB     | llama2:70b (multi-GPU)    |
+| TEI          | 2-4 GB     | BAAI/bge-large-en-v1.5    |
+| SwarmUI      | 6-10 GB    | Stable Diffusion XL       |
 
 **Note**: VRAM requirements are approximate and vary by model and quantization.
 
@@ -96,6 +96,7 @@ All services are designed for local deployment with GPU acceleration, ensuring p
 Local large language model inference with privacy and control.
 
 **Ollama** - Primary LLM engine
+
 - Run Llama 2, Mistral, CodeLlama, and 100+ models
 - GPU acceleration for fast inference
 - API compatible with OpenAI format
@@ -103,6 +104,7 @@ Local large language model inference with privacy and control.
 - Context window up to 128K tokens
 
 **Open WebUI** - Modern chat interface
+
 - ChatGPT-like experience for local models
 - Multi-user support with authentication
 - Conversation history and search
@@ -111,6 +113,7 @@ Local large language model inference with privacy and control.
 - Model switching and management
 
 **LibreChat** - Advanced chat platform
+
 - Multi-model support (Ollama, OpenAI, others)
 - Conversation branching and editing
 - Advanced prompt engineering tools
@@ -124,6 +127,7 @@ See: [LLM Services](LLM-Services)
 Transform text into vector representations for semantic search and RAG.
 
 **Text Embeddings Inference (TEI)** - HuggingFace embedding server
+
 - Produce embeddings for semantic similarity
 - Support for popular embedding models
 - GPU acceleration for batch processing
@@ -137,6 +141,7 @@ See: [Embedding Services](Embedding-Services)
 Create AI-generated artwork locally with Stable Diffusion.
 
 **SwarmUI** - Stable Diffusion interface
+
 - ComfyUI backend integration
 - Multiple model support (SD 1.5, SDXL, etc.)
 - Advanced workflows and nodes
@@ -151,6 +156,7 @@ See: [Image Generation](Image-Generation)
 Interactive character-based AI conversations.
 
 **RisuAI** - Character AI and roleplay
+
 - Create and chat with AI characters
 - Personality and background definitions
 - Conversation branching
@@ -189,6 +195,7 @@ docker nbs -f networks.toml
 ```
 
 Networks used:
+
 - `genai` - Internal AI service communication
 - `database` - For chat history and user data
 - `proxy` - For web UI access via Traefik
@@ -245,15 +252,18 @@ sudo composectl start genai-risuai
 ### Popular Models
 
 **General Purpose:**
+
 - `llama2:7b` - Meta's Llama 2, balanced performance
 - `mistral:7b` - Fast and capable, excellent quality
 - `phi:2.7b` - Small but powerful, fits 4GB VRAM
 
 **Coding:**
+
 - `codellama:7b` - Code generation and explanation
 - `deepseek-coder:6.7b` - Strong coding performance
 
 **Specialized:**
+
 - `neural-chat:7b` - Optimized for conversation
 - `dolphin-mistral:7b` - Uncensored, creative responses
 
@@ -278,6 +288,7 @@ docker exec -it ollama ollama run llama2:7b
 Models stored in: `${DATA_DIR}/ollama/models`
 
 **Storage requirements:**
+
 - 7B models: 4-5 GB each
 - 13B models: 8-10 GB each
 - 70B models: 40+ GB each
@@ -300,6 +311,7 @@ docker smi
 ### Memory Management
 
 **Running multiple services:**
+
 1. Prioritize by VRAM: Ollama > SwarmUI > TEI
 2. Close unused models in Ollama
 3. Use smaller quantized models (Q4 vs Q8)
@@ -308,6 +320,7 @@ docker smi
 ### Model Quantization
 
 Models use different quantization levels:
+
 - **Q4** - 4-bit quantization (smaller, faster, lower quality)
 - **Q5** - 5-bit (balanced)
 - **Q8** - 8-bit (larger, slower, higher quality)
@@ -362,6 +375,7 @@ Ollama (codellama) + Open WebUI
 ### Out of Memory Errors
 
 **Solutions:**
+
 ```bash
 # Use smaller models
 docker exec ollama ollama pull phi:2.7b
@@ -379,11 +393,13 @@ docker exec ollama ollama pull llama2:7b-q4_0
 ### Slow Inference
 
 **Causes:**
+
 - GPU not detected (using CPU)
 - Insufficient VRAM (swapping to RAM)
 - Model too large for GPU
 
 **Solutions:**
+
 ```bash
 # Verify GPU access
 docker smi
@@ -398,6 +414,7 @@ docker exec ollama ollama pull mistral:7b
 ### Service Won't Start
 
 **Solutions:**
+
 ```bash
 # Check logs
 composectl logs genai-ollama

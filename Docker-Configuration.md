@@ -20,18 +20,21 @@ The `/srv/compose/docker` directory contains essential configuration files for:
 **Purpose**: Customizes Docker CLI output formats for better readability
 
 **Configuration:**
+
 ```json
 {
-  "psFormat": "table {{.Names}}\t{{.Status}}\t{{.Ports}}",
-  "imagesFormat": "table {{.ID}}\t{{.Size}}\t{{.Repository}}:{{.Tag}}"
+    "psFormat": "table {{.Names}}\t{{.Status}}\t{{.Ports}}",
+    "imagesFormat": "table {{.ID}}\t{{.Size}}\t{{.Repository}}:{{.Tag}}"
 }
 ```
 
 **Effects:**
+
 - `docker ps` shows: Container names, status, and port mappings
 - `docker images` shows: Image ID, size, repository, and tag
 
 **Installation:**
+
 ```bash
 cp /srv/compose/docker/config.json ~/.docker/config.json
 ```
@@ -43,17 +46,18 @@ cp /srv/compose/docker/config.json ~/.docker/config.json
 **Purpose**: Configures Docker engine with GPU support and security features
 
 **Configuration:**
+
 ```json
 {
-  "default-runtime": "nvidia",
-  "runtimes": {
-    "nvidia": {
-      "path": "nvidia-container-runtime",
-      "runtimeArgs": []
-    }
-  },
-  "userns-remap": "mipan",
-  "ipv6": false
+    "default-runtime": "nvidia",
+    "runtimes": {
+        "nvidia": {
+            "path": "nvidia-container-runtime",
+            "runtimeArgs": []
+        }
+    },
+    "userns-remap": "mipan",
+    "ipv6": false
 }
 ```
 
@@ -64,6 +68,7 @@ cp /srv/compose/docker/config.json ~/.docker/config.json
 3. **IPv6 Disabled** - Simplifies networking (can be enabled if needed)
 
 **Installation:**
+
 ```bash
 sudo cp /srv/compose/docker/system/daemon.json /etc/docker/daemon.json
 sudo systemctl restart docker
@@ -74,33 +79,39 @@ sudo systemctl restart docker
 ### docker/system/subuid & subgid - User Namespace Mappings
 
 **Locations**:
+
 - `/etc/subuid` - User ID mappings
 - `/etc/subgid` - Group ID mappings
 
 **Purpose**: Maps container UIDs/GIDs to unprivileged ranges on the host for security isolation
 
 **Format:**
+
 ```
 username:start_id:count
 ```
 
 **Example subuid:**
+
 ```
 mipan:100000:65536
 ```
 
 This maps:
+
 - Container UID 0 (root) → Host UID 100000
 - Container UID 1 → Host UID 100001
 - Container UID 1000 → Host UID 101000
 - ... up to 65536 mappings
 
 **Security Benefits:**
+
 - Container root (UID 0) runs as unprivileged user on host
 - Even if container is compromised, limited host access
 - Prevents privilege escalation attacks
 
 **Installation:**
+
 ```bash
 sudo cp /srv/compose/docker/system/subuid /etc/subuid
 sudo cp /srv/compose/docker/system/subgid /etc/subgid
@@ -117,17 +128,18 @@ sudo systemctl restart docker
 
 **Networks Defined:**
 
-| Network | Subnet | Gateway | Purpose | Internal |
-|---------|--------|---------|---------|----------|
-| proxy | 172.20.0.0/24 | 172.20.0.1 | Internet-facing services (Traefik) | No |
-| metrics | 172.21.0.0/24 | 172.21.0.1 | Monitoring stack | Yes |
-| database | 172.22.0.0/24 | 172.22.0.1 | Data persistence layer | Yes |
-| genai | 172.23.0.0/24 | 172.23.0.1 | AI/ML services | Yes |
-| auth | 172.24.0.0/24 | 172.24.0.1 | Authentication services | Yes |
+| Network  | Subnet        | Gateway    | Purpose                            | Internal |
+| -------- | ------------- | ---------- | ---------------------------------- | -------- |
+| proxy    | 172.20.0.0/24 | 172.20.0.1 | Internet-facing services (Traefik) | No       |
+| metrics  | 172.21.0.0/24 | 172.21.0.1 | Monitoring stack                   | Yes      |
+| database | 172.22.0.0/24 | 172.22.0.1 | Data persistence layer             | Yes      |
+| genai    | 172.23.0.0/24 | 172.23.0.1 | AI/ML services                     | Yes      |
+| auth     | 172.24.0.0/24 | 172.24.0.1 | Authentication services            | Yes      |
 
 **Internal Networks**: Cannot route to external internet (security isolation)
 
 **Bootstrap Networks:**
+
 ```bash
 cd /srv/compose/docker
 docker nbs -f networks.toml
@@ -140,12 +152,14 @@ See: [Network Topology](Network-Topology), [Plugin: Network Bootstrap](Plugin-Ne
 ### 1. Install Client Configuration
 
 For current user:
+
 ```bash
 mkdir -p ~/.docker
 cp /srv/compose/docker/config.json ~/.docker/config.json
 ```
 
 Verify:
+
 ```bash
 docker ps
 docker images
@@ -156,6 +170,7 @@ docker images
 **Prerequisites**: NVIDIA Container Toolkit installed (for GPU support)
 
 **Installation:**
+
 ```bash
 # Backup existing config
 sudo cp /etc/docker/daemon.json /etc/docker/daemon.json.backup
@@ -171,6 +186,7 @@ docker info | grep -i runtime
 ```
 
 **Expected output:**
+
 ```
 Runtimes: nvidia runc
 Default Runtime: nvidia
@@ -193,6 +209,7 @@ docker info | grep "userns"
 ```
 
 **Fix Volume Permissions:**
+
 ```bash
 # After enabling userns-remap, update volume permissions
 sudo chown -R 100000:100000 /var/lib/docker/volumes/
@@ -206,11 +223,13 @@ docker nbs -f networks.toml
 ```
 
 **Verify networks:**
+
 ```bash
 docker network ls
 ```
 
 Expected output includes:
+
 ```
 proxy     172.20.0.0/24
 metrics   172.21.0.0/24
@@ -245,11 +264,13 @@ See: [Plugin: GPU Checker](Plugin-GPU-Checker) for the `docker smi` command.
 ### Configure GPU Device ID
 
 Set which GPU to use in service `.env.local`:
+
 ```bash
 GPU_ID=0  # Use first GPU (0, 1, 2, etc.)
 ```
 
 Check available GPUs:
+
 ```bash
 nvidia-smi -L
 ```
@@ -282,6 +303,7 @@ nvidia-smi -L
 ```
 
 **Benefits:**
+
 - Service isolation (compromise doesn't spread)
 - Clear security boundaries
 - Easier firewall rules
@@ -291,18 +313,19 @@ nvidia-smi -L
 ### Connecting Services to Networks
 
 In `compose.yml`:
+
 ```yaml
 services:
-  myservice:
-    networks:
-      - proxy      # For Traefik access
-      - database   # For DB access
+    myservice:
+        networks:
+            - proxy # For Traefik access
+            - database # For DB access
 
 networks:
-  proxy:
-    external: true
-  database:
-    external: true
+    proxy:
+        external: true
+    database:
+        external: true
 ```
 
 **Best Practice**: Only connect to networks you need.
@@ -314,6 +337,7 @@ networks:
 **Symptoms**: Containers can't access GPU, `nvidia-smi` fails
 
 **Solutions:**
+
 ```bash
 # Check NVIDIA drivers
 nvidia-smi
@@ -336,6 +360,7 @@ docker run --rm --gpus all nvidia/cuda:12.0-base nvidia-smi
 **Symptoms**: Permission denied errors, volume mount failures
 
 **Solutions:**
+
 ```bash
 # Check if userns-remap is active
 docker info | grep "userns"
@@ -355,6 +380,7 @@ sudo chown -R 100000:100000 /path/to/volume
 **Symptoms**: `docker nbs` reports network exists with different config
 
 **Solutions:**
+
 ```bash
 # List networks
 docker network ls
@@ -374,6 +400,7 @@ docker nbs -f networks.toml
 **Symptoms**: Docker service fails after config changes
 
 **Solutions:**
+
 ```bash
 # Check daemon status
 sudo systemctl status docker
@@ -394,11 +421,13 @@ sudo systemctl restart docker
 ### User Namespace Remapping
 
 **Pros:**
+
 - Container root has no host privileges
 - Reduces privilege escalation risks
 - Defense in depth
 
 **Cons:**
+
 - Volume permission complexity
 - Some images may not work correctly
 - Requires careful permission management
@@ -408,12 +437,14 @@ sudo systemctl restart docker
 ### Internal Networks
 
 Mark networks as internal to prevent internet access:
+
 ```toml
 [networks.database]
 internal = true
 ```
 
 **Benefits:**
+
 - Database can't be exploited to download malware
 - Leaked credentials can't phone home
 - Reduced attack surface

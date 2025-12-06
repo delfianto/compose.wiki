@@ -5,6 +5,7 @@ Docker CLI plugins for listing and updating Docker images - `docker img` for org
 ## Overview
 
 **Plugins**:
+
 - `docker-img` - List images grouped by registry and repository
 - `docker-imu` - Image Mass Update - pull updates for all local images
 
@@ -42,7 +43,7 @@ docker.io
   nginx:
     abc123def456  50MB       latest
     xyz789abc012  52MB       alpine
-  
+
   mongo:
     def456ghi789  700MB      8.2-noble
 
@@ -59,6 +60,7 @@ localhost
 ```
 
 **Benefits:**
+
 - Easy to see which registries you're using
 - Grouped repositories show version progression
 - Quickly identify large images
@@ -219,31 +221,39 @@ docker --help | grep -E 'img|imu'
 ### docker imu Fails
 
 **Rate Limiting:**
+
 ```
 Error: rate limited by registry
 ```
+
 Solution: Use `--parallel` with fewer workers or wait
 
 **Network Issues:**
+
 ```
 Error: connection timeout
 ```
+
 Solution: Check internet connection, try sequential mode
 
 **Permission Denied:**
+
 ```
 Error: permission denied
 ```
+
 Solution: Add user to docker group: `sudo usermod -aG docker $USER`
 
 ### Images Don't Update
 
 **Already Latest:**
+
 - Image may already be up to date
 - Check registry for new versions
 - Verify tag (e.g., `latest` vs specific version)
 
 **Registry Unreachable:**
+
 - Check registry status
 - Verify credentials for private registries
 - Test manual pull: `docker pull image:tag`
@@ -263,16 +273,19 @@ Solution: Add user to docker group: `sudo usermod -aG docker $USER`
 ### docker imu Performance
 
 **Sequential:**
+
 - 10 images: ~5-10 minutes
 - Low bandwidth usage
 - Reliable for slow connections
 
 **Parallel (4 workers):**
+
 - 10 images: ~2-3 minutes
 - Moderate bandwidth usage
 - Good balance
 
 **Parallel (8 workers):**
+
 - 10 images: ~1-2 minutes
 - High bandwidth usage
 - Best for fast connections
@@ -280,6 +293,7 @@ Solution: Add user to docker group: `sudo usermod -aG docker $USER`
 ### Bandwidth Usage
 
 Depends on image sizes:
+
 - Small images (nginx, alpine): 5-50 MB
 - Medium images (ubuntu, node): 100-200 MB
 - Large images (AI models, databases): 500MB-6GB

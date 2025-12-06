@@ -5,24 +5,28 @@ This document describes the overall architecture, design principles, and system 
 ## System Design Principles
 
 ### 1. Modular Architecture
+
 - Each service stack is **independent** and **reusable**
 - Services can be deployed individually or in combination
 - Clear separation of concerns between service layers
 - Minimal coupling between services
 
 ### 2. Network Isolation
+
 - **5 isolated Docker networks** for security and organization
 - Services only connect to networks they need
 - Internal networks prevent external access
 - Single external-facing proxy network
 
 ### 3. Systemd Integration
+
 - **Reliable service orchestration** with proper dependency management
 - Services start in correct order automatically
 - Automatic restart on failure
 - Boot-time startup support
 
 ### 4. Configuration Management
+
 - Multi-layered environment system
 - Separation of secrets and base configuration
 - Machine-specific overrides via `.local` files
@@ -86,6 +90,7 @@ This document describes the overall architecture, design principles, and system 
 **Purpose**: Essential services for routing, management, and monitoring
 
 **Services**:
+
 - **Traefik**: Reverse proxy with automatic SSL/TLS
 - **Portainer**: Docker container management UI
 - **Homepage**: Unified dashboard for all services
@@ -101,6 +106,7 @@ This document describes the overall architecture, design principles, and system 
 **Purpose**: Centralized data storage and databases
 
 **Services**:
+
 - **MongoDB**: NoSQL document database
 - **PostgreSQL + pgvector**: SQL with vector embeddings
 - **Qdrant**: Specialized vector database (GPU-accelerated)
@@ -116,6 +122,7 @@ This document describes the overall architecture, design principles, and system 
 **Purpose**: Artificial intelligence and machine learning capabilities
 
 **Services**:
+
 - **Ollama**: Local LLM inference engine
 - **Open WebUI**: Web interface for LLMs
 - **LibreChat**: Advanced chat application
@@ -124,6 +131,7 @@ This document describes the overall architecture, design principles, and system 
 - **RisuAI**: Character AI and roleplay
 
 **Networks**:
+
 - genai (172.23.0.0/24) - Internal
 - database (for data storage)
 - proxy (for web access)
@@ -137,11 +145,13 @@ This document describes the overall architecture, design principles, and system 
 **Purpose**: Media streaming and management
 
 **Services**:
+
 - **Plex Media Server**: Media streaming (GPU transcoding)
 - **Tautulli**: Plex analytics
 - **StashApp**: Personal media manager
 
 **Networks**:
+
 - proxy (for web access)
 - database (optional, for metadata)
 
@@ -155,15 +165,16 @@ See [Network Topology](Network-Topology) for detailed network configuration.
 
 **Network Isolation Strategy**:
 
-| Network    | Subnet         | Type     | Purpose                 | Services                   |
-|------------|----------------|----------|-------------------------|----------------------------|
-| **proxy**  | 172.20.0.0/24  | External | Internet-facing         | Traefik, all web services  |
-| **database**| 172.22.0.0/24  | Internal | Data persistence        | MongoDB, PostgreSQL, Qdrant|
-| **genai**  | 172.23.0.0/24  | Internal | AI/ML isolation         | Ollama, embedding services |
-| **metrics**| 172.21.0.0/24  | Internal | Monitoring (future)     | Prometheus, Grafana        |
-| **auth**   | 172.24.0.0/24  | Internal | Authentication (future) | Authelia, OAuth providers  |
+| Network      | Subnet        | Type     | Purpose                 | Services                    |
+| ------------ | ------------- | -------- | ----------------------- | --------------------------- |
+| **proxy**    | 172.20.0.0/24 | External | Internet-facing         | Traefik, all web services   |
+| **database** | 172.22.0.0/24 | Internal | Data persistence        | MongoDB, PostgreSQL, Qdrant |
+| **genai**    | 172.23.0.0/24 | Internal | AI/ML isolation         | Ollama, embedding services  |
+| **metrics**  | 172.21.0.0/24 | Internal | Monitoring (future)     | Prometheus, Grafana         |
+| **auth**     | 172.24.0.0/24 | Internal | Authentication (future) | Authelia, OAuth providers   |
 
 **Benefits**:
+
 - ✅ Security through isolation
 - ✅ Clear service boundaries
 - ✅ Prevents lateral movement
@@ -173,6 +184,7 @@ See [Network Topology](Network-Topology) for detailed network configuration.
 ## Data Flow Examples
 
 ### Web Request Flow
+
 ```
 User Browser
     ↓
@@ -194,6 +206,7 @@ Qdrant (database + genai networks)
 ```
 
 ### Service Startup Flow
+
 ```
 systemd starts services
     ↓
@@ -286,12 +299,14 @@ ${DATA_DIR}/  (default: /mnt/data/compose)
 ### Scenario 1: Homelab (Recommended)
 
 **Characteristics**:
+
 - Single server
 - Behind NAT/firewall
 - Cloudflare DNS for certificates
 - No public exposure required
 
 **Configuration**:
+
 - Use Cloudflare DNS challenge
 - All services on same host
 - Local network access + VPN for remote
@@ -299,11 +314,13 @@ ${DATA_DIR}/  (default: /mnt/data/compose)
 ### Scenario 2: VPS/Cloud
 
 **Characteristics**:
+
 - Public IP address
 - Internet-facing services
 - Cloud provider (AWS, GCP, Hetzner, etc.)
 
 **Configuration**:
+
 - Direct Let's Encrypt HTTP challenge
 - Firewall rules (80, 443 only)
 - Consider DDoS protection
@@ -311,11 +328,13 @@ ${DATA_DIR}/  (default: /mnt/data/compose)
 ### Scenario 3: Multi-Host (Future)
 
 **Characteristics**:
+
 - Docker Swarm or Kubernetes
 - Distributed services
 - Shared storage required
 
 **Configuration**:
+
 - Overlay networks
 - NFS/Ceph for shared volumes
 - Load balancing considerations
@@ -323,26 +342,31 @@ ${DATA_DIR}/  (default: /mnt/data/compose)
 ## Technology Stack
 
 ### Container Runtime
+
 - **Docker Engine**: Container runtime
 - **Docker Compose V2**: Service orchestration
 - **NVIDIA Container Toolkit**: GPU support
 
 ### Service Management
+
 - **systemd**: Service lifecycle management
 - **composectl**: Custom systemd controller
 - **compose wrapper**: Enhanced Docker Compose
 
 ### Networking
+
 - **Docker Bridge Networks**: Network isolation
 - **Traefik**: Reverse proxy and load balancer
 - **Let's Encrypt**: Automatic SSL/TLS certificates
 
 ### Storage
+
 - **Bind Mounts**: Configuration and shared data
 - **Named Volumes**: Database performance
 - **User Namespace Remapping**: Security
 
 ### Languages & Tools
+
 - **Python 3.11+**: Management scripts
 - **YAML**: Service definitions
 - **TOML**: Network configuration
@@ -351,6 +375,7 @@ ${DATA_DIR}/  (default: /mnt/data/compose)
 ## Scalability Considerations
 
 ### Current Design
+
 - **Single-host**: All services on one machine
 - **Vertical scaling**: Add more CPU/RAM/GPU
 - **Resource limits**: Docker resource constraints
@@ -366,6 +391,7 @@ ${DATA_DIR}/  (default: /mnt/data/compose)
 ## Design Trade-offs
 
 ### Chosen Approach: Systemd + Compose
+
 ✅ Simple to understand and maintain
 ✅ No external dependencies (Kubernetes, etc.)
 ✅ Reliable startup and dependency management
@@ -377,12 +403,14 @@ ${DATA_DIR}/  (default: /mnt/data/compose)
 ❌ Not suitable for large-scale production
 
 ### Alternative: Docker Swarm
+
 ✅ Multi-host support
 ✅ Built-in load balancing
 ❌ More complex setup
 ❌ Limited ecosystem compared to Kubernetes
 
 ### Alternative: Kubernetes
+
 ✅ Industry standard
 ✅ Massive ecosystem
 ✅ Advanced features
@@ -393,12 +421,14 @@ ${DATA_DIR}/  (default: /mnt/data/compose)
 ## Monitoring & Observability
 
 ### Current State
+
 - Docker container logs via `docker logs`
 - systemd journal logs via `journalctl`
 - Traefik dashboard for routing
 - Portainer for container overview
 
 ### Future Enhancements
+
 - Prometheus metrics collection
 - Grafana dashboards
 - Loki log aggregation
@@ -409,6 +439,7 @@ See: [Network Topology](Network-Topology) for metrics network setup
 ---
 
 **Related Pages:**
+
 - [Network Topology](Network-Topology) - Detailed network architecture
 - [Systemd Integration](Systemd-Integration) - Service management
 - [Configuration Management](Configuration-Management) - Environment configuration

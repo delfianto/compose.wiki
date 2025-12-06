@@ -24,17 +24,19 @@ The project uses **two different patterns** for environment configuration:
 **When it's read**: By Docker Compose **before** parsing the YAML file
 
 **Example**:
+
 ```yaml
 # compose.yaml
 services:
-  mongodb:
-    image: mongodb/mongodb-community-server:${MONGO_TAG}
-    volumes:
-      - ${DATA_DIR}/mongo:/data/db  # ${DATA_DIR} replaced during YAML parsing
-    user: "${UID}:${GID}"
+    mongodb:
+        image: mongodb/mongodb-community-server:${MONGO_TAG}
+        volumes:
+            - ${DATA_DIR}/mongo:/data/db # ${DATA_DIR} replaced during YAML parsing
+        user: "${UID}:${GID}"
 ```
 
 **Usage**:
+
 - Image tags: `${MONGO_TAG}`, `${PGVECTOR_TAG}`
 - Volume paths: `${DATA_DIR}`
 - User/group IDs: `${UID}`, `${GID}`
@@ -43,7 +45,7 @@ services:
 
 **Important**: These variables are **NOT** passed into containers unless explicitly defined in `environment:` or `env_file:` sections.
 
-### 2. env/*.env Files (Container Environment)
+### 2. env/\*.env Files (Container Environment)
 
 **Location**: `env/service.env` files in subdirectories (e.g., `/srv/compose/database/env/mongodb.env`)
 
@@ -52,13 +54,14 @@ services:
 **When it's read**: After compose.yaml is parsed, loaded into the container at runtime
 
 **Example**:
+
 ```yaml
 # compose.yaml
 services:
-  mongodb:
-    env_file:
-      - ./env/mongodb.env         # Base configuration
-      - ./env/mongodb.env.local   # Secrets and overrides
+    mongodb:
+        env_file:
+            - ./env/mongodb.env # Base configuration
+            - ./env/mongodb.env.local # Secrets and overrides
 ```
 
 ```bash
@@ -71,6 +74,7 @@ MONGO_INITDB_ROOT_PASSWORD=super_secret_password
 ```
 
 **Usage**:
+
 - Database credentials
 - Application configuration
 - API keys and tokens
@@ -85,25 +89,25 @@ Understanding the difference is **critical** for proper configuration:
 
 ```yaml
 services:
-  pgvector:
-    # Shell interpolation (from .env)
-    image: pgvector/pgvector:${PGVECTOR_TAG}
+    pgvector:
+        # Shell interpolation (from .env)
+        image: pgvector/pgvector:${PGVECTOR_TAG}
 
-    # Container environment (from env/*.env)
-    env_file:
-      - ./env/pgvector.env
-      - ./env/pgvector.env.local
+        # Container environment (from env/*.env)
+        env_file:
+            - ./env/pgvector.env
+            - ./env/pgvector.env.local
 
-    # Both! Interpolated THEN set in container
-    environment:
-      POSTGRES_DB: ${POSTGRES_DB}
+        # Both! Interpolated THEN set in container
+        environment:
+            POSTGRES_DB: ${POSTGRES_DB}
 
-    # Shell interpolation only
-    volumes:
-      - ${DATA_DIR}/postgres:/var/lib/postgresql
+        # Shell interpolation only
+        volumes:
+            - ${DATA_DIR}/postgres:/var/lib/postgresql
 
-    # Shell interpolation only
-    user: "${UID}:${GID}"
+        # Shell interpolation only
+        user: "${UID}:${GID}"
 ```
 
 ### Shell Interpolation (from `.env`)
@@ -113,6 +117,7 @@ services:
 **Variables**: NOT visible inside containers (unless explicitly passed)
 
 **Common uses**:
+
 - `${DATA_DIR}` - Data storage path
 - `${UID}`, `${GID}` - User/group IDs
 - `${GPU_ID}` - GPU device selection
@@ -126,6 +131,7 @@ services:
 **Variables**: Visible inside container via `env`
 
 **Common uses**:
+
 - `POSTGRES_DB`, `POSTGRES_USER` - Database config
 - `MONGO_MAX_POOL_SIZE` - Application settings
 - `QDRANT__SERVICE__HTTP_PORT` - Service ports
@@ -167,16 +173,19 @@ MONGO_INITDB_ROOT_PASSWORD=my_super_secret_password
 ### How Docker Compose Merges Them
 
 **Shell Interpolation** (`.env` files):
+
 1. Reads `.env` first
 2. Reads `.env.local` second (overrides `.env` values)
 3. Interpolates variables into compose.yaml
 
 **Container Environment** (`env_file:`):
+
 ```yaml
 env_file:
-  - ./env/service.env        # Base configuration
-  - ./env/service.env.local  # Overrides and secrets
+    - ./env/service.env # Base configuration
+    - ./env/service.env.local # Overrides and secrets
 ```
+
 - Files listed later override earlier values
 - Both files loaded into container
 - Last value wins for duplicate keys
@@ -230,83 +239,92 @@ docker compose -e APP_DEBUG=false up  # ← Overrides everything
 ### DO ✅
 
 1. **Use `.env` for structure**: Image tags, paths, UIDs
-   ```bash
-   DATA_DIR=/mnt/data
-   UID=1000
-   PGVECTOR_TAG=16
-   ```
+
+    ```bash
+    DATA_DIR=/mnt/data
+    UID=1000
+    PGVECTOR_TAG=16
+    ```
 
 2. **Use `env/*.env` for application config**: Database settings, app config
-   ```bash
-   # env/postgres.env
-   POSTGRES_DB=myapp
-   POSTGRES_USER=appuser
-   ```
+
+    ```bash
+    # env/postgres.env
+    POSTGRES_DB=myapp
+    POSTGRES_USER=appuser
+    ```
 
 3. **Use `.local` files for secrets**: Passwords, API keys, tokens
-   ```bash
-   # env/postgres.env.local
-   POSTGRES_PASSWORD=secret123
-   ```
+
+    ```bash
+    # env/postgres.env.local
+    POSTGRES_PASSWORD=secret123
+    ```
 
 4. **Commit base files**: `.env` and `env/*.env`
-   ```bash
-   git add .env env/*.env
-   git commit -m "Add base configuration"
-   ```
+
+    ```bash
+    git add .env env/*.env
+    git commit -m "Add base configuration"
+    ```
 
 5. **Gitignore secrets**: Ensure `.local` files are ignored
-   ```bash
-   # .gitignore
-   *.local
-   *.secret
-   secret/
-   ```
+
+    ```bash
+    # .gitignore
+    *.local
+    *.secret
+    secret/
+    ```
 
 6. **Document required variables**: Comment in base files
-   ```bash
-   # .env
-   # Override in .env.local for custom data directory
-   DATA_DIR=/srv/appdata
-   ```
+    ```bash
+    # .env
+    # Override in .env.local for custom data directory
+    DATA_DIR=/srv/appdata
+    ```
 
 ### DON'T ❌
 
 1. **Don't commit secrets**: Never add `.local` files to git
-   ```bash
-   # BAD!
-   git add .env.local  # Contains passwords!
-   ```
+
+    ```bash
+    # BAD!
+    git add .env.local  # Contains passwords!
+    ```
 
 2. **Don't mix purposes**: Keep shell vars in `.env`, container vars in `env/`
-   ```bash
-   # BAD - mixing concerns
-   # .env
-   DATA_DIR=/srv/data
-   POSTGRES_PASSWORD=secret  # Should be in env/*.env.local!
-   ```
+
+    ```bash
+    # BAD - mixing concerns
+    # .env
+    DATA_DIR=/srv/data
+    POSTGRES_PASSWORD=secret  # Should be in env/*.env.local!
+    ```
 
 3. **Don't hardcode secrets**: Use environment variables
-   ```yaml
-   # BAD!
-   environment:
-     API_KEY: "hardcoded-secret-key"
 
-   # GOOD!
-   env_file:
-     - ./env/service.env.local
-   ```
+    ```yaml
+    # BAD!
+    environment:
+        API_KEY: "hardcoded-secret-key"
+
+    # GOOD!
+    env_file:
+        - ./env/service.env.local
+    ```
 
 4. **Don't duplicate variables**: Use inheritance
-   ```bash
-   # GOOD
-   # .env
-   BASE_PATH=/srv/compose
 
-   # BAD - duplicating BASE_PATH everywhere
-   PANEL_PATH=/srv/compose/panel
-   DATABASE_PATH=/srv/compose/database
-   ```
+    ```bash
+    # GOOD
+    # .env
+    BASE_PATH=/srv/compose
+
+    # BAD - duplicating BASE_PATH everywhere
+    PANEL_PATH=/srv/compose/panel
+    DATABASE_PATH=/srv/compose/database
+    ```
 
 ## Configuration Workflow
 
@@ -361,6 +379,7 @@ nano env/mongodb.env.local
 ### Problem: "Variable not set" in compose.yaml
 
 **Error**:
+
 ```
 ERROR: The Compose file is invalid because:
 Invalid interpolation format for "volumes": "${DATA_DIR}/mongo:/data/db"
@@ -368,6 +387,7 @@ DATA_DIR is not set
 ```
 
 **Solution**: Add to `.env` or `.env.local` (shell interpolation)
+
 ```bash
 echo "DATA_DIR=/mnt/data" >> .env.local
 ```
@@ -375,11 +395,13 @@ echo "DATA_DIR=/mnt/data" >> .env.local
 ### Problem: Application complains about missing environment variable
 
 **Error** (inside container):
+
 ```
 Error: POSTGRES_PASSWORD environment variable is required
 ```
 
 **Solution**: Add to `env/*.env.local` (container environment)
+
 ```bash
 echo "POSTGRES_PASSWORD=mypassword" >> env/pgvector.env.local
 ```
@@ -389,17 +411,19 @@ echo "POSTGRES_PASSWORD=mypassword" >> env/pgvector.env.local
 **Scenario**: Set `DATA_DIR` in `.env.local` but still using `.env` value
 
 **Solutions**:
+
 1. **Check file is named correctly**: Must be exactly `.env.local`
 2. **Check file location**: Must be in same directory as compose.yaml
 3. **Restart compose**: Changes require restart
-   ```bash
-   compose down
-   compose up -d
-   ```
+    ```bash
+    compose down
+    compose up -d
+    ```
 
 ### Problem: Secrets committed to git
 
 **Prevention**:
+
 ```bash
 # Verify gitignore
 cat .gitignore | grep -E '\.local|\.secret'
@@ -415,6 +439,7 @@ git filter-branch --force --index-filter \
 ### Debugging Environment Variables
 
 **Check shell interpolation** (before compose parses):
+
 ```bash
 # Load .env files manually
 export $(cat .env | xargs)
@@ -425,6 +450,7 @@ compose config | grep -A5 volumes
 ```
 
 **Check container environment** (inside running container):
+
 ```bash
 # List all environment variables
 docker exec container-name env
@@ -434,6 +460,7 @@ docker exec container-name printenv POSTGRES_PASSWORD
 ```
 
 **Check which files are loaded**:
+
 ```bash
 # See compose file interpretation
 compose config
@@ -511,6 +538,7 @@ POSTGRES_PASSWORD=super_secret_postgres_password
 ---
 
 **Related Pages:**
+
 - [Quick Start](Quick-Start) - Initial setup
 - [Environment Variables](Environment-Variables) - Complete variable reference
 - [Security Best Practices](Security-Best-Practices) - Secrets management

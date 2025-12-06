@@ -8,13 +8,13 @@ All plugins are Python-based and integrate seamlessly with the `docker` command.
 
 ### Available Plugins
 
-| Plugin | Command | Purpose |
-|--------|---------|---------|
-| **nbs** | `docker nbs` | Bootstrap Docker networks from TOML config |
-| **img** | `docker img` | List images grouped by registry |
+| Plugin  | Command      | Purpose                                          |
+| ------- | ------------ | ------------------------------------------------ |
+| **nbs** | `docker nbs` | Bootstrap Docker networks from TOML config       |
+| **img** | `docker img` | List images grouped by registry                  |
 | **imu** | `docker imu` | Update all local images (parallel or sequential) |
-| **pps** | `docker pps` | Enhanced container status (pretty ps) |
-| **smi** | `docker smi` | Check NVIDIA GPU availability |
+| **pps** | `docker pps` | Enhanced container status (pretty ps)            |
+| **smi** | `docker smi` | Check NVIDIA GPU availability                    |
 
 ## Installation
 
@@ -48,6 +48,7 @@ docker img --help
 Bootstrap Docker networks from configuration file.
 
 **Usage:**
+
 ```bash
 # Create networks from networks.toml
 docker nbs -f /srv/compose/docker/networks.toml
@@ -60,12 +61,14 @@ docker nbs
 ```
 
 **Features:**
+
 - Creates networks with custom subnets and gateways
 - Handles existing networks gracefully (no errors)
 - Supports internal/external network configuration
 - Shows summary with labeled networks
 
 **Example Output:**
+
 ```
 Bootstrapping 5 network(s)...
 
@@ -88,6 +91,7 @@ auth         bridge    local     description=Authentication services
 ```
 
 **Configuration Format** (`networks.toml`):
+
 ```toml
 [networks.proxy]
 driver = "bridge"
@@ -106,11 +110,13 @@ See: [Network Topology](Network-Topology) for network architecture details.
 List Docker images grouped by registry for better organization.
 
 **Usage:**
+
 ```bash
 docker img
 ```
 
 **Example Output:**
+
 ```
 docker.io
 =========
@@ -131,6 +137,7 @@ gcr.io
 ```
 
 **Benefits:**
+
 - Organizes images by registry (docker.io, ghcr.io, gcr.io, etc.)
 - Easier to find images from specific sources
 - Cleaner output than `docker images`
@@ -142,6 +149,7 @@ gcr.io
 Pull updates for all local Docker images with parallel processing support.
 
 **Usage:**
+
 ```bash
 # Update all images sequentially
 docker imu
@@ -161,12 +169,14 @@ docker imu --dry-run
 ```
 
 **Options:**
+
 - `-n`, `--dry-run` - Show images without pulling
 - `-p`, `--parallel` - Pull images in parallel
 - `-w`, `--workers N` - Number of parallel workers (default: 4)
 - `-f`, `--filter` - Filter images by name substring
 
 **Example Output:**
+
 ```
 ╔══════════════════════════════════════╗
 ║  Docker Image Update Tool            ║
@@ -195,6 +205,7 @@ Summary:
 ```
 
 **Parallel Mode:**
+
 ```bash
 docker imu --parallel --workers 4
 
@@ -208,6 +219,7 @@ Pulling images in parallel (max 4 concurrent)...
 ```
 
 **Use Cases:**
+
 - Regular maintenance to keep images updated
 - Bulk update before deploying new services
 - Check for security updates
@@ -219,6 +231,7 @@ Pulling images in parallel (max 4 concurrent)...
 Enhanced `docker ps` with brief and verbose output formats.
 
 **Usage:**
+
 ```bash
 # Brief table format (default)
 docker pps
@@ -236,6 +249,7 @@ docker pps --running
 ```
 
 **Brief Format** (default):
+
 ```
 NAMES              ID            IMAGE                    STATUS              PORTS
 traefik            a1b2c3d4e5f6  traefik:v3.0            Up 2 hours          0.0.0.0:80->80/tcp...
@@ -244,6 +258,7 @@ homepage           c3d4e5f6g7h8  ghcr.io/homepage        Up 2 hours          300
 ```
 
 **Verbose Format** (-v):
+
 ```
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Container Information:
@@ -267,12 +282,14 @@ Container Information:
 ```
 
 **Options:**
+
 - `-b`, `--brief` - Brief table format (default)
 - `-v`, `--verbose` - Detailed verbose format
 - `--running` - Show only running containers (exclude stopped)
 - `[container]` - Filter by container name (with -v only)
 
 **Use Cases:**
+
 - Quick container overview with `docker pps`
 - Deep dive into container config with `docker pps -v traefik`
 - Check mounts, labels, and full commands
@@ -285,11 +302,13 @@ Container Information:
 Check NVIDIA GPU availability and configuration for Docker containers.
 
 **Usage:**
+
 ```bash
 docker smi
 ```
 
 **Example Output:**
+
 ```
 --- Docker SMI - NVIDIA GPU Checker ---
 
@@ -318,14 +337,16 @@ Running: docker run --rm --gpus all nvidia/cuda:13.0.2-base-ubuntu24.04 nvidia-s
 ```
 
 **What It Checks:**
+
 1. **Docker daemon accessibility**
 2. **NVIDIA Container Toolkit installation**:
-   - Runtime detected in `docker info`
-   - `nvidia-container-toolkit` binary
-   - `nvidia-container-runtime` binary
+    - Runtime detected in `docker info`
+    - `nvidia-container-toolkit` binary
+    - `nvidia-container-runtime` binary
 3. **GPU availability** by running `nvidia-smi` in test container
 
 **Troubleshooting Output:**
+
 ```
 [1/3] Checking Docker daemon...
 ✗ Docker daemon is not accessible
@@ -344,6 +365,7 @@ Troubleshooting tips:
 ```
 
 **Use Cases:**
+
 - Verify GPU setup after initial installation
 - Troubleshoot GPU access issues
 - Check NVIDIA runtime configuration
@@ -354,6 +376,7 @@ Troubleshooting tips:
 ## Common Workflows
 
 ### Initial Setup
+
 ```bash
 # 1. Bootstrap networks
 cd /srv/compose/docker
@@ -368,6 +391,7 @@ docker pull portainer/portainer-ce:latest
 ```
 
 ### Maintenance
+
 ```bash
 # 1. Update all images
 docker imu --parallel
@@ -380,6 +404,7 @@ docker pps -v traefik
 ```
 
 ### Troubleshooting
+
 ```bash
 # Check GPU access
 docker smi
@@ -398,7 +423,9 @@ docker nbs --dry-run
 ## Plugin Development
 
 ### Location
+
 All plugins are in `/srv/compose/docker/cli-plugins/`:
+
 ```
 cli-plugins/
 ├── cli_helper.py       # Shared utilities
@@ -427,6 +454,7 @@ See existing plugins for examples.
 **Issue**: `docker mycommand` not recognized
 
 **Solutions:**
+
 ```bash
 # Check plugin location
 ls -la ~/.docker/cli-plugins/
@@ -446,6 +474,7 @@ docker --help
 **Issue**: `ModuleNotFoundError: No module named 'cli_helper'`
 
 **Solution:**
+
 ```bash
 # Copy helper module
 cp /srv/compose/docker/cli-plugins/cli_helper.py ~/.docker/cli-plugins/
@@ -456,6 +485,7 @@ cp /srv/compose/docker/cli-plugins/cli_helper.py ~/.docker/cli-plugins/
 **Issue**: Plugins fail with syntax errors
 
 **Solution:**
+
 ```bash
 # Check Python version (needs 3.11+)
 python3 --version
@@ -467,7 +497,7 @@ python3.11 ~/.docker/cli-plugins/docker-nbs
 ---
 
 **Related:**
+
 - [Docker Configuration](Docker-Configuration) - Daemon and client setup
 - [Network Topology](Network-Topology) - Network architecture
 - [Installation & Deployment](Installation-and-Deployment) - System setup
-

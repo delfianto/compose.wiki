@@ -49,6 +49,7 @@ composectl logs service-name | grep -i error
 ### Common Causes
 
 **1. Missing Networks**
+
 ```bash
 # List networks
 docker network ls
@@ -59,6 +60,7 @@ docker nbs -f networks.toml
 ```
 
 **2. Missing Environment Files**
+
 ```bash
 # Check files exist
 ls -la /srv/compose/service/.env*
@@ -70,6 +72,7 @@ nano .env.local
 ```
 
 **3. Port Already in Use**
+
 ```bash
 # Check what's using the port
 sudo netstat -tlnp | grep PORT_NUMBER
@@ -78,6 +81,7 @@ sudo netstat -tlnp | grep PORT_NUMBER
 ```
 
 **4. Dependency Not Running**
+
 ```bash
 # Check dependencies
 python3 /srv/compose/utils/systemd.py deps list service-name
@@ -173,6 +177,7 @@ sudo composectl restart panel
 ### Certificate Validation Failed
 
 Common causes:
+
 - Invalid Cloudflare API token
 - DNS not propagated
 - Rate limit hit (use staging server)
@@ -388,21 +393,25 @@ df -h
 ### Common Log Patterns
 
 **Find errors:**
+
 ```bash
 composectl logs service-name | grep -i error
 ```
 
 **Find warnings:**
+
 ```bash
 composectl logs service-name | grep -i warning
 ```
 
 **Check startup:**
+
 ```bash
 composectl logs service-name | head -n 50
 ```
 
 **Check recent activity:**
+
 ```bash
 composectl logs service-name | tail -n 100
 ```

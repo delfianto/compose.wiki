@@ -5,6 +5,7 @@ Get your Docker Compose orchestration framework up and running in no time!
 ## Before You Begin
 
 Make sure you've completed [Prerequisites](Prerequisites):
+
 - Linux with systemd
 - Docker Engine 20.10+
 - Docker Compose V2
@@ -30,6 +31,7 @@ sudo python3 systemd.py install \
 ```
 
 Replace:
+
 - `yourdomain.com` - Your domain (for SSL/TLS certificates)
 - `your@email.com` - Your email (for Let's Encrypt notifications)
 
@@ -50,6 +52,7 @@ docker nbs -f networks.toml
 ```
 
 This creates 5 isolated networks:
+
 - **proxy** (172.20.0.0/24) - Internet-facing services
 - **database** (172.22.0.0/24) - Database layer
 - **genai** (172.23.0.0/24) - AI/ML services
@@ -66,6 +69,7 @@ cp .env .env.local
 ```
 
 Edit `.env.local` and configure:
+
 - `ACME_DOMAIN` - Your domain
 - `ACME_EMAIL` - Your email
 - Cloudflare API token (see [Domain & SSL Setup](Domain-and-SSL-Setup))
@@ -78,6 +82,7 @@ cp .env .env.local
 ```
 
 Edit `.env.local` and set:
+
 - `MONGO_ROOT_PASSWORD` - MongoDB root password
 - `POSTGRES_PASSWORD` - PostgreSQL password
 - `DATA_DIR` - Data storage path (default: `/mnt/data/compose`)
@@ -130,6 +135,7 @@ sudo composectl status panel database genai-ollama
 ```
 
 Expected output:
+
 ```
 ● docker-compose@panel.service - Docker Compose for panel
    Active: active (running)
@@ -189,7 +195,7 @@ For optimal startup, follow this order:
 
 1. **panel** (Core infrastructure - Traefik, Portainer)
 2. **database** (MongoDB, PostgreSQL, Qdrant)
-3. **genai-*** (AI/ML services - depend on database)
+3. **genai-\*** (AI/ML services - depend on database)
 4. **plex** / **stash** (Media services)
 
 Dependencies are managed automatically by systemd.
@@ -212,6 +218,7 @@ sudo systemctl status docker
 ### Certificate Issues
 
 If Traefik can't get certificates:
+
 1. Verify Cloudflare API token in `.env.local`
 2. Check domain DNS points to your server
 3. View Traefik logs: `sudo composectl logs panel`
@@ -260,12 +267,14 @@ While you can use `docker compose` directly, it's **not recommended** because:
 - Inconsistent across services
 
 **Manual example** (tedious):
+
 ```bash
 cd /srv/compose/database
 docker compose --env-file .env --env-file .env.local up -d
 ```
 
 **Recommended** (simple):
+
 ```bash
 sudo composectl start database
 ```

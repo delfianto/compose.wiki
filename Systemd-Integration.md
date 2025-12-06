@@ -9,6 +9,7 @@ Docker's built-in restart policies (`restart: always`, `restart: unless-stopped`
 ### Race Conditions at Boot
 
 When containers start automatically at system boot:
+
 - Database containers may not be fully initialized when dependent applications start
 - Docker networks might not be ready when containers try to bind to them
 - Services fail health checks due to unavailable dependencies
@@ -17,6 +18,7 @@ When containers start automatically at system boot:
 ### No Dependency Management
 
 Docker Compose's `depends_on` directive only ensures containers start in order, not that services are ready:
+
 - A database container may be "running" but not accepting connections
 - Application containers crash before dependencies are fully initialized
 - Manual intervention required to restart failed services
@@ -25,6 +27,7 @@ Docker Compose's `depends_on` directive only ensures containers start in order, 
 ### Restart Policy Inconsistencies
 
 The `always` and `unless-stopped` policies frequently fail:
+
 - Services give up after successive failures
 - No exponential backoff or smart retry logic
 - Containers may not restart after host reboots
@@ -79,11 +82,13 @@ Hyphens in service names are automatically converted to directory paths.
 ### Dependency Management
 
 Dependencies are configured using systemd drop-in files stored in:
+
 ```
 /etc/systemd/system/docker-compose@<service>.service.d/dependencies.conf
 ```
 
 Example dependency configuration:
+
 ```ini
 [Unit]
 Requires=docker-compose@database.service
@@ -107,12 +112,14 @@ After=docker-compose@panel.service
 Python wrapper providing intelligent defaults and automatic environment file discovery:
 
 **Features:**
+
 - Automatic `.env` and `.env.local` file loading
 - Sensible command defaults (e.g., `up` adds `--remove-orphans --detach`)
 - Hyphenated path support (`genai-ollama` → `genai/ollama`)
 - Transparent command execution with proper error handling
 
 **Common Commands:**
+
 ```bash
 compose up          # Start with defaults
 compose down        # Stop with cleanup
@@ -130,6 +137,7 @@ See: [Docker Compose Wrapper](Docker-Compose-Wrapper)
 Systemctl wrapper that simplifies management of `docker-compose@` services.
 
 **Service Control Commands:**
+
 ```bash
 sudo composectl start <service>      # Start service
 sudo composectl stop <service>       # Stop service
@@ -139,6 +147,7 @@ sudo composectl disable <service>    # Disable at boot
 ```
 
 **Status Commands (no sudo needed):**
+
 ```bash
 composectl status <service>          # Show status
 composectl is-active <service>       # Check if running
@@ -147,6 +156,7 @@ composectl list                      # List all services
 ```
 
 **Log Viewing:**
+
 ```bash
 composectl logs <service>                    # View logs
 composectl logs -f <service>                 # Follow logs
@@ -163,6 +173,7 @@ See: [Service Management](Service-Management)
 Main installer script for deploying the systemd integration framework.
 
 **Installation:**
+
 ```bash
 sudo python3 systemd.py install \
   --acme-domain example.com \
@@ -172,6 +183,7 @@ sudo python3 systemd.py install \
 ```
 
 **Dependency Management:**
+
 ```bash
 # Add hard dependency (requires)
 sudo python3 systemd.py deps add genai-openwebui database requires
@@ -216,6 +228,7 @@ When starting `genai-openwebui`:
 5. **All services supervised** with automatic restart on failure
 
 Visual dependency tree:
+
 ```
 genai-openwebui
 ├── Requires: database
@@ -231,6 +244,7 @@ genai-openwebui
 See: [Installation and Deployment](Installation-and-Deployment) for complete installation instructions.
 
 **Quick Install:**
+
 ```bash
 cd /srv/compose/utils
 sudo python3 systemd.py install \
@@ -239,6 +253,7 @@ sudo python3 systemd.py install \
 ```
 
 This installs:
+
 - `/usr/local/bin/compose` - Compose wrapper
 - `/usr/local/bin/composectl` - Service controller
 - `/etc/systemd/system/docker-compose@.service` - Systemd template
@@ -295,17 +310,17 @@ composectl status panel database genai-ollama genai-openwebui
 
 ## Advantages Over Docker Native
 
-| Feature | Docker `restart: always` | Systemd-managed |
-|---------|-------------------------|-----------------|
-| Dependency ordering | ❌ No | ✅ Yes |
-| Wait for dependencies ready | ❌ No | ✅ Yes |
-| Reliable after reboot | ⚠️ Inconsistent | ✅ Reliable |
-| Single point of failure | ❌ Docker daemon | ✅ Systemd recovery |
-| Centralized logging | ⚠️ Limited | ✅ journalctl |
-| Fine-grained restart control | ⚠️ Limited | ✅ Per-service policies |
-| Startup timeout | ❌ No | ✅ Configurable |
-| Health check restart | ❌ Manual workaround | ✅ Via restart policies |
-| Boot-time orchestration | ❌ No | ✅ Yes |
+| Feature                      | Docker `restart: always` | Systemd-managed         |
+| ---------------------------- | ------------------------ | ----------------------- |
+| Dependency ordering          | ❌ No                    | ✅ Yes                  |
+| Wait for dependencies ready  | ❌ No                    | ✅ Yes                  |
+| Reliable after reboot        | ⚠️ Inconsistent          | ✅ Reliable             |
+| Single point of failure      | ❌ Docker daemon         | ✅ Systemd recovery     |
+| Centralized logging          | ⚠️ Limited               | ✅ journalctl           |
+| Fine-grained restart control | ⚠️ Limited               | ✅ Per-service policies |
+| Startup timeout              | ❌ No                    | ✅ Configurable         |
+| Health check restart         | ❌ Manual workaround     | ✅ Via restart policies |
+| Boot-time orchestration      | ❌ No                    | ✅ Yes                  |
 
 ## Troubleshooting
 

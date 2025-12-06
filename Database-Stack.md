@@ -19,6 +19,7 @@ The **database** service group (`/srv/compose/database`) provides the persistenc
 **Image**: `mongo:8.2-noble`
 
 **Key Features:**
+
 - Schema-less document storage (BSON format)
 - High-performance read/write operations
 - Built-in replication and sharding support
@@ -26,12 +27,14 @@ The **database** service group (`/srv/compose/database`) provides the persistenc
 - Automatic indexing capabilities
 
 **Use Cases:**
+
 - Chat conversation history
 - User profiles and session data
 - Application configuration and state
 - Flexible data models that evolve over time
 
 **Configuration:**
+
 - Port: 27017 (internal database network only)
 - Data persistence: `${DATA_DIR}/mongo`
 - Connection pool: 10 concurrent connections
@@ -39,6 +42,7 @@ The **database** service group (`/srv/compose/database`) provides the persistenc
 - Authentication: Root user with password
 
 **Environment Variables** (`env/mongodb.env`):
+
 ```bash
 MONGO_MAX_POOL_SIZE=10
 MONGO_MIN_POOL_SIZE=10
@@ -52,6 +56,7 @@ MONGO_INITDB_ROOT_USERNAME=mongo
 ```
 
 **Connection String:**
+
 ```
 mongodb://mongo:password@localhost:27017/
 ```
@@ -63,6 +68,7 @@ mongodb://mongo:password@localhost:27017/
 **Image**: `pgvector/pgvector:pg18-trixie`
 
 **Key Features:**
+
 - Full PostgreSQL 18 with ACID compliance
 - pgvector extension for vector embeddings
 - Vector similarity search (L2, inner product, cosine distance)
@@ -70,6 +76,7 @@ mongodb://mongo:password@localhost:27017/
 - Maximum 200 concurrent connections
 
 **Use Cases:**
+
 - Structured data with referential integrity
 - Vector embeddings storage and similarity queries
 - Hybrid queries combining SQL and vector operations
@@ -77,12 +84,14 @@ mongodb://mongo:password@localhost:27017/
 - RAG (Retrieval-Augmented Generation) pipelines
 
 **Configuration:**
+
 - Port: 5432 (internal database network only)
 - Data persistence: `${DATA_DIR}/postgres`
 - Max connections: 200
 - Init scripts: `${PROJ_DIR}/initdb.d/*.sql` (run on first startup)
 
 **Environment Variables** (`env/pgvector.env`):
+
 ```bash
 POSTGRES_DB=postgres
 POSTGRES_USER=postgres
@@ -90,11 +99,13 @@ POSTGRES_USER=postgres
 ```
 
 **Connection String:**
+
 ```
 postgresql://postgres:password@localhost:5432/postgres
 ```
 
 **pgvector Usage Example:**
+
 ```sql
 -- Create table with vector column
 CREATE TABLE embeddings (
@@ -119,6 +130,7 @@ LIMIT 10;
 **Image**: `qdrant/qdrant:v1.15-gpu-nvidia`
 
 **Key Features:**
+
 - High-performance vector similarity search
 - NVIDIA GPU acceleration for indexing and search
 - HNSW (Hierarchical Navigable Small World) algorithm
@@ -128,6 +140,7 @@ LIMIT 10;
 - Web-based UI
 
 **Use Cases:**
+
 - Neural search applications
 - Recommendation systems
 - Semantic search engines
@@ -135,6 +148,7 @@ LIMIT 10;
 - Image and text similarity search
 
 **Configuration:**
+
 - HTTP API: Port 6333
 - gRPC API: Port 6334
 - Data persistence: `${DATA_DIR}/qdrant`
@@ -142,6 +156,7 @@ LIMIT 10;
 - GPU indexing: Enabled (requires NVIDIA GPU)
 
 **Environment Variables** (`env/qdrant.env`):
+
 ```bash
 QDRANT__SERVICE__HTTP_PORT=6333
 QDRANT__SERVICE__GRPC_PORT=6334
@@ -149,10 +164,12 @@ QDRANT__GPU__INDEXING=1
 ```
 
 **Networks:**
+
 - `database` (internal communication)
 - `proxy` (Traefik for web UI access)
 
 **Python Client Example:**
+
 ```python
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams
@@ -191,6 +208,7 @@ The following Docker networks must exist:
 - `proxy` - External network for Traefik (Qdrant web UI only)
 
 **Create networks:**
+
 ```bash
 cd /srv/compose/docker
 docker nbs -f networks.toml
@@ -208,6 +226,7 @@ For Qdrant GPU acceleration:
 4. `GPU_ID` environment variable set
 
 **Verify GPU access:**
+
 ```bash
 nvidia-smi
 docker run --rm --gpus all nvidia/cuda:12.0-base nvidia-smi
@@ -219,16 +238,16 @@ See: [Prerequisites](Prerequisites) for GPU setup.
 
 ### Environment Files Structure
 
-| File | Purpose | Committed |
-|------|---------|-----------|
-| `.env` | Base configuration | Yes |
-| `.env.local` | Local overrides | No |
-| `env/mongodb.env` | MongoDB settings | Yes |
-| `env/mongodb.env.local` | MongoDB secrets | No |
-| `env/pgvector.env` | PostgreSQL settings | Yes |
-| `env/pgvector.env.local` | PostgreSQL secrets | No |
-| `env/qdrant.env` | Qdrant settings | Yes |
-| `env/qdrant.env.local` | Qdrant overrides | No |
+| File                     | Purpose             | Committed |
+| ------------------------ | ------------------- | --------- |
+| `.env`                   | Base configuration  | Yes       |
+| `.env.local`             | Local overrides     | No        |
+| `env/mongodb.env`        | MongoDB settings    | Yes       |
+| `env/mongodb.env.local`  | MongoDB secrets     | No        |
+| `env/pgvector.env`       | PostgreSQL settings | Yes       |
+| `env/pgvector.env.local` | PostgreSQL secrets  | No        |
+| `env/qdrant.env`         | Qdrant settings     | Yes       |
+| `env/qdrant.env.local`   | Qdrant overrides    | No        |
 
 ### Setup Configuration
 
@@ -240,6 +259,7 @@ cp .env .env.local
 ```
 
 Edit `.env.local`:
+
 ```bash
 # User/group IDs for file permissions
 UID=1000
@@ -317,6 +337,7 @@ compose down
 ### Connection Details
 
 **PostgreSQL:**
+
 ```bash
 # Using psql
 psql -h localhost -p 5432 -U postgres -d postgres
@@ -326,6 +347,7 @@ postgresql://postgres:password@localhost:5432/postgres
 ```
 
 **MongoDB:**
+
 ```bash
 # Using mongosh
 mongosh mongodb://mongo:password@localhost:27017
@@ -335,6 +357,7 @@ mongodb://mongo:password@localhost:27017/dbname
 ```
 
 **Qdrant:**
+
 - HTTP API: `http://localhost:6333`
 - gRPC: `localhost:6334`
 - Web UI: `https://qdrant.yourdomain.com`
@@ -368,6 +391,7 @@ All database data persists to `${DATA_DIR}`:
 ### Backup Recommendations
 
 **MongoDB:**
+
 ```bash
 # Logical backup
 docker exec mongodb mongodump --out=/backup
@@ -377,6 +401,7 @@ docker cp mongodb:/backup ./mongodb-backup
 ```
 
 **PostgreSQL:**
+
 ```bash
 # SQL dump
 docker exec pgvector pg_dump -U postgres > backup.sql
@@ -386,6 +411,7 @@ docker exec pgvector pg_basebackup -D /backup -U postgres
 ```
 
 **Qdrant:**
+
 ```bash
 # Backup entire data directory
 sudo tar -czf qdrant-backup.tar.gz ${DATA_DIR}/qdrant/
@@ -449,6 +475,7 @@ Scripts run automatically on first container startup (empty data volume).
 ### Containers Fail to Start After Reboot
 
 **Solutions:**
+
 ```bash
 # Enable systemd auto-start
 sudo composectl enable database
@@ -463,6 +490,7 @@ nvidia-smi
 ### Permission Errors on Data Volumes
 
 **Solutions:**
+
 ```bash
 # Check UID/GID match your user
 id
@@ -477,6 +505,7 @@ ls -la ${DATA_DIR}
 ### PostgreSQL Connection Refused
 
 **Solutions:**
+
 ```bash
 # Wait for initialization (10-15 seconds on first start)
 sleep 15
@@ -494,6 +523,7 @@ psql -h localhost -p 5432 -U postgres -d postgres
 ### MongoDB Authentication Failed
 
 **Solutions:**
+
 ```bash
 # Verify password in env file
 cat env/mongodb.env.local
@@ -508,6 +538,7 @@ docker logs mongodb | grep "Waiting for connections"
 ### Qdrant GPU Not Detected
 
 **Solutions:**
+
 ```bash
 # Check Qdrant logs
 composectl logs database | grep qdrant
@@ -527,6 +558,7 @@ nvidia-smi
 **Cause**: Init scripts only run on first startup with empty data volume.
 
 **To re-run:**
+
 ```bash
 cd /srv/compose/database
 compose down

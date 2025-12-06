@@ -17,6 +17,7 @@ The **panel** service group (`/srv/compose/panel`) consists of three critical co
 **Purpose**: Routes incoming HTTPS traffic to appropriate backend services with automatic SSL certificate management.
 
 **Key Features:**
+
 - Automatic Let's Encrypt certificate generation and renewal
 - Cloudflare DNS challenge for certificate validation (works behind firewalls)
 - Wildcard certificate support
@@ -25,16 +26,19 @@ The **panel** service group (`/srv/compose/panel`) consists of three critical co
 - Real-time configuration updates
 
 **Access:**
+
 - Dashboard: `https://traefik.${TRAEFIK_ACME_DOMAIN}`
 - API: Port 8080 (internal only)
 
 **Configuration:**
+
 - HTTP entrypoint: Port 80
 - HTTPS entrypoint: Port 443
 - Certificate storage: `${DATA_DIR}/traefik/acme.json`
 - Certificate resolver: Cloudflare DNS-01 challenge
 
 **Environment Variables:**
+
 ```bash
 TRAEFIK_ACME_DOMAIN=yourdomain.com       # Primary domain
 TRAEFIK_ACME_EMAIL=your@email.com        # Let's Encrypt email
@@ -42,6 +46,7 @@ TRAEFIK_ACME_SERVER=https://...          # ACME server (prod/staging)
 ```
 
 **Secrets:**
+
 - `cf_dns.secret` - Cloudflare API token for DNS challenge
 - `htpasswd` - Basic auth credentials for Traefik dashboard
 
@@ -50,6 +55,7 @@ TRAEFIK_ACME_SERVER=https://...          # ACME server (prod/staging)
 **Purpose**: Web-based UI for managing Docker containers, images, networks, and volumes.
 
 **Key Features:**
+
 - Visual container management (start, stop, restart, logs)
 - Image management and deployment
 - Network and volume administration
@@ -58,15 +64,18 @@ TRAEFIK_ACME_SERVER=https://...          # ACME server (prod/staging)
 - User authentication and access control
 
 **Access:**
+
 - Web UI: `https://panel.${TRAEFIK_ACME_DOMAIN}`
 - Direct access: Port 9000 (if exposed)
 
 **Configuration:**
+
 - Data persistence: `${DATA_DIR}/portainer`
 - Docker socket mount: `/var/run/docker.sock` (for container management)
 - Agent port: 9001 (for remote agent connections)
 
 **First-Time Setup:**
+
 1. Access Portainer web UI
 2. Create admin account (on first visit)
 3. Connect to local Docker environment
@@ -77,6 +86,7 @@ TRAEFIK_ACME_SERVER=https://...          # ACME server (prod/staging)
 **Purpose**: Customizable dashboard providing a single interface to access all your self-hosted services.
 
 **Key Features:**
+
 - Service status monitoring
 - Quick links to all applications
 - Widget-based layout
@@ -85,15 +95,17 @@ TRAEFIK_ACME_SERVER=https://...          # ACME server (prod/staging)
 - Customizable appearance
 
 **Access:**
+
 - Dashboard: `https://${TRAEFIK_ACME_DOMAIN}` (root domain)
 
 **Configuration:**
+
 - Config directory: `${DATA_DIR}/homepage`
 - Configuration files:
-  - `services.yaml` - Service definitions and links
-  - `widgets.yaml` - Dashboard widgets
-  - `settings.yaml` - General settings
-  - `bookmarks.yaml` - Quick bookmarks
+    - `services.yaml` - Service definitions and links
+    - `widgets.yaml` - Dashboard widgets
+    - `settings.yaml` - General settings
+    - `bookmarks.yaml` - Quick bookmarks
 
 ## Prerequisites
 
@@ -112,12 +124,12 @@ See: [Domain and SSL Setup](Domain-and-SSL-Setup) for detailed configuration.
 
 The panel stack uses the following configuration pattern:
 
-| File | Purpose | Committed |
-|------|---------|-----------|
-| `.env` | Base configuration with defaults | Yes |
-| `.env.local` | Machine-specific settings and secrets | No |
-| `secret/cf_dns.secret` | Cloudflare API token | No |
-| `secret/htpasswd` | Traefik dashboard credentials | No |
+| File                   | Purpose                               | Committed |
+| ---------------------- | ------------------------------------- | --------- |
+| `.env`                 | Base configuration with defaults      | Yes       |
+| `.env.local`           | Machine-specific settings and secrets | No        |
+| `secret/cf_dns.secret` | Cloudflare API token                  | No        |
+| `secret/htpasswd`      | Traefik dashboard credentials         | No        |
 
 ### Required Variables
 
@@ -151,6 +163,7 @@ chmod 600 secret/cf_dns.secret
 ```
 
 **Token Permissions Required:**
+
 - Zone → DNS → Edit
 - Zone → Zone → Read
 - Specific zone → Your domain
@@ -277,6 +290,7 @@ sudo composectl restart panel
 ```
 
 **Common causes:**
+
 - Incorrect Cloudflare API token or insufficient permissions
 - DNS not propagated yet (wait and retry)
 - Rate limiting from Let's Encrypt (use staging server for testing)

@@ -41,6 +41,7 @@ labels = { purpose = "data-persistence", managed-by = "compose-orchestration" }
 ```
 
 **Fields:**
+
 - `subnet` - Network CIDR (e.g., 172.20.0.0/24)
 - `gateway` - Gateway IP address
 - `internal` - If true, no external internet access
@@ -48,13 +49,13 @@ labels = { purpose = "data-persistence", managed-by = "compose-orchestration" }
 
 ## Networks Defined
 
-| Network | Subnet | Purpose | Internal |
-|---------|--------|---------|----------|
-| proxy | 172.20.0.0/24 | Internet-facing (Traefik) | No |
-| metrics | 172.21.0.0/24 | Monitoring stack | Yes |
-| database | 172.22.0.0/24 | Data persistence | Yes |
-| genai | 172.23.0.0/24 | AI/ML services | Yes |
-| auth | 172.24.0.0/24 | Authentication | Yes |
+| Network  | Subnet        | Purpose                   | Internal |
+| -------- | ------------- | ------------------------- | -------- |
+| proxy    | 172.20.0.0/24 | Internet-facing (Traefik) | No       |
+| metrics  | 172.21.0.0/24 | Monitoring stack          | Yes      |
+| database | 172.22.0.0/24 | Data persistence          | Yes      |
+| genai    | 172.23.0.0/24 | AI/ML services            | Yes      |
+| auth     | 172.24.0.0/24 | Authentication            | Yes      |
 
 ## Usage
 
@@ -146,6 +147,7 @@ Warning: network 'proxy' already exists, skipping
 ```
 
 **Solutions:**
+
 - Leave existing network if working correctly
 - Remove and recreate: `docker network rm proxy && docker nbs`
 - Check for containers using network: `docker network inspect proxy`
@@ -169,6 +171,7 @@ Error: subnet 172.20.0.0/24 overlaps with existing network
 ```
 
 **Solutions:**
+
 - Use different subnet in networks.toml
 - Remove conflicting network: `docker network rm conflicting-network`
 - Check existing subnets: `docker network ls --format '{{.Name}}: {{.Subnet}}'`

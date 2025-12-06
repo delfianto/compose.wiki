@@ -6,13 +6,13 @@ This page details the Docker network architecture, including network definitions
 
 The framework uses **5 isolated Docker bridge networks** for security and organization:
 
-| Network    | Subnet         | Gateway    | Type     | Purpose                          |
-|------------|----------------|------------|----------|----------------------------------|
-| **proxy**  | 172.20.0.0/24  | 172.20.0.1 | External | Internet-facing services/Traefik |
-| **metrics**| 172.21.0.0/24  | 172.21.0.1 | Internal | Monitoring stack                 |
-| **database**| 172.22.0.0/24 | 172.22.0.1 | Internal | Data persistence layer           |
-| **genai**  | 172.23.0.0/24  | 172.23.0.1 | Internal | AI/ML services                   |
-| **auth**   | 172.24.0.0/24  | 172.24.0.1 | Internal | Authentication services          |
+| Network      | Subnet        | Gateway    | Type     | Purpose                          |
+| ------------ | ------------- | ---------- | -------- | -------------------------------- |
+| **proxy**    | 172.20.0.0/24 | 172.20.0.1 | External | Internet-facing services/Traefik |
+| **metrics**  | 172.21.0.0/24 | 172.21.0.1 | Internal | Monitoring stack                 |
+| **database** | 172.22.0.0/24 | 172.22.0.1 | Internal | Data persistence layer           |
+| **genai**    | 172.23.0.0/24 | 172.23.0.1 | Internal | AI/ML services                   |
+| **auth**     | 172.24.0.0/24 | 172.24.0.1 | Internal | Authentication services          |
 
 ## Network Diagram
 
@@ -125,50 +125,52 @@ See: [Docker CLI Plugins](Docker-CLI-Plugins) for plugin details.
 
 ### Core Infrastructure (panel)
 
-| Service      | Networks | IP Assignment | Exposed Ports     |
-|--------------|----------|---------------|-------------------|
-| Traefik      | proxy    | DHCP          | 80, 443, 8080     |
-| Portainer    | proxy    | DHCP          | 9000              |
-| Homepage     | proxy    | DHCP          | 3000              |
+| Service   | Networks | IP Assignment | Exposed Ports |
+| --------- | -------- | ------------- | ------------- |
+| Traefik   | proxy    | DHCP          | 80, 443, 8080 |
+| Portainer | proxy    | DHCP          | 9000          |
+| Homepage  | proxy    | DHCP          | 3000          |
 
 **Rationale**: All need external web access via Traefik
 
 ### Database Services
 
-| Service      | Networks         | IP Assignment | Exposed Ports      |
-|--------------|------------------|---------------|--------------------|
-| MongoDB      | database         | DHCP          | 27017              |
-| PostgreSQL   | database         | DHCP          | 5432               |
-| Qdrant       | database, genai  | DHCP          | 6333, 6334         |
+| Service    | Networks        | IP Assignment | Exposed Ports |
+| ---------- | --------------- | ------------- | ------------- |
+| MongoDB    | database        | DHCP          | 27017         |
+| PostgreSQL | database        | DHCP          | 5432          |
+| Qdrant     | database, genai | DHCP          | 6333, 6334    |
 
 **Rationale**:
+
 - Isolated on database network
 - Qdrant also on genai for vector services
 - No public exposure (internal only)
 
 ### AI/ML Services
 
-| Service          | Networks               | IP Assignment | Exposed Ports |
-|------------------|------------------------|---------------|---------------|
-| Ollama           | genai, database        | DHCP          | 11434         |
-| Open WebUI       | genai, database, proxy | DHCP          | 8080          |
-| LibreChat        | genai, database, proxy | DHCP          | 3000          |
-| Text Embeddings  | genai                  | DHCP          | 8080          |
-| SwarmUI          | genai, proxy           | DHCP          | 7801          |
-| RisuAI           | genai, proxy           | DHCP          | 3000          |
+| Service         | Networks               | IP Assignment | Exposed Ports |
+| --------------- | ---------------------- | ------------- | ------------- |
+| Ollama          | genai, database        | DHCP          | 11434         |
+| Open WebUI      | genai, database, proxy | DHCP          | 8080          |
+| LibreChat       | genai, database, proxy | DHCP          | 3000          |
+| Text Embeddings | genai                  | DHCP          | 8080          |
+| SwarmUI         | genai, proxy           | DHCP          | 7801          |
+| RisuAI          | genai, proxy           | DHCP          | 3000          |
 
 **Rationale**:
+
 - genai network for AI service communication
 - database network for data storage
 - proxy network for web UI access
 
 ### Media Services
 
-| Service     | Networks      | IP Assignment | Exposed Ports   |
-|-------------|---------------|---------------|-----------------|
-| Plex        | proxy         | DHCP          | 32400, 1900, etc|
-| Tautulli    | proxy         | DHCP          | 8181            |
-| StashApp    | proxy         | DHCP          | 9999            |
+| Service  | Networks | IP Assignment | Exposed Ports    |
+| -------- | -------- | ------------- | ---------------- |
+| Plex     | proxy    | DHCP          | 32400, 1900, etc |
+| Tautulli | proxy    | DHCP          | 8181             |
+| StashApp | proxy    | DHCP          | 9999             |
 
 **Rationale**: Need web access, optionally database for metadata
 
@@ -177,12 +179,14 @@ See: [Docker CLI Plugins](Docker-CLI-Plugins) for plugin details.
 ### Internal vs External Networks
 
 **External (proxy)**:
+
 - `internal: false`
 - Can access internet
 - Only Traefik exposes ports
 - All web services connect here for routing
 
 **Internal (database, genai, metrics, auth)**:
+
 - `internal: true`
 - Cannot access internet
 - Cannot be accessed from outside
@@ -199,19 +203,19 @@ See: [Docker CLI Plugins](Docker-CLI-Plugins) for plugin details.
 ### Traffic Flow Rules
 
 1. **Internet → Services**:
-   - MUST go through Traefik (proxy network)
-   - No direct access to internal networks
+    - MUST go through Traefik (proxy network)
+    - No direct access to internal networks
 
 2. **Service → Database**:
-   - Services join database network
-   - Direct container-to-container communication
+    - Services join database network
+    - Direct container-to-container communication
 
 3. **Service → Service** (same layer):
-   - Communicate on shared network (genai, etc.)
+    - Communicate on shared network (genai, etc.)
 
 4. **Cross-Layer Communication**:
-   - Services join multiple networks
-   - E.g., Open WebUI on proxy + genai + database
+    - Services join multiple networks
+    - E.g., Open WebUI on proxy + genai + database
 
 ## Network Configuration Examples
 
@@ -219,39 +223,39 @@ See: [Docker CLI Plugins](Docker-CLI-Plugins) for plugin details.
 
 ```yaml
 services:
-  traefik:
-    networks:
-      - proxy
-    ports:
-      - "80:80"
-      - "443:443"
+    traefik:
+        networks:
+            - proxy
+        ports:
+            - "80:80"
+            - "443:443"
 
 networks:
-  proxy:
-    external: true
-    name: proxy
+    proxy:
+        external: true
+        name: proxy
 ```
 
 ### Multi-Network Service
 
 ```yaml
 services:
-  openwebui:
-    networks:
-      - proxy    # For web access via Traefik
-      - genai    # For Ollama communication
-      - database # For vector storage
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"  # ← Important!
+    openwebui:
+        networks:
+            - proxy # For web access via Traefik
+            - genai # For Ollama communication
+            - database # For vector storage
+        labels:
+            - "traefik.enable=true"
+            - "traefik.docker.network=proxy" # ← Important!
 
 networks:
-  proxy:
-    external: true
-  genai:
-    external: true
-  database:
-    external: true
+    proxy:
+        external: true
+    genai:
+        external: true
+    database:
+        external: true
 ```
 
 **Important**: When a service connects to multiple networks, specify which network Traefik should use with `traefik.docker.network` label.
@@ -269,6 +273,7 @@ curl http://qdrant:6333/collections
 ```
 
 **DNS Resolution**:
+
 - Docker provides built-in DNS
 - Service name → container IP
 - Works across all networks the service is on
@@ -280,11 +285,13 @@ curl http://qdrant:6333/collections
 **Current**: All services use DHCP (automatic IP assignment)
 
 **Pros**:
+
 - ✅ Simple configuration
 - ✅ No IP conflicts
 - ✅ Easy to add/remove services
 
 **Cons**:
+
 - ❌ IP can change on restart (rare)
 - ❌ Harder to firewall specific IPs
 
@@ -294,13 +301,14 @@ If needed, assign static IPs in compose.yaml:
 
 ```yaml
 services:
-  mongodb:
-    networks:
-      database:
-        ipv4_address: 172.22.0.10
+    mongodb:
+        networks:
+            database:
+                ipv4_address: 172.22.0.10
 ```
 
 **When to use**:
+
 - Services that need predictable IPs
 - Firewall rules based on IP
 - Debugging and monitoring
@@ -347,20 +355,22 @@ Default MTU is 1500. For performance tuning:
 
 ```yaml
 networks:
-  genai:
-    driver: bridge
-    driver_opts:
-      com.docker.network.driver.mtu: 1500
+    genai:
+        driver: bridge
+        driver_opts:
+            com.docker.network.driver.mtu: 1500
 ```
 
 ### Bridge vs Overlay
 
 **Bridge** (current):
+
 - Single-host only
 - Best performance
 - Simple setup
 
 **Overlay** (multi-host):
+
 - Docker Swarm required
 - Cross-host communication
 - Slight performance overhead
@@ -383,11 +393,13 @@ iptables -A INPUT -p tcp --dport 6333 -j DROP    # Qdrant
 ### Docker Network Rules
 
 Docker automatically manages iptables for:
+
 - Container-to-container communication
 - Internal network isolation
 - Port exposure
 
 **View Docker rules**:
+
 ```bash
 iptables -L -n -v | grep docker
 ```
@@ -397,6 +409,7 @@ iptables -L -n -v | grep docker
 ### Connectivity Issues
 
 **Test network connectivity**:
+
 ```bash
 # From host
 docker network inspect proxy
@@ -407,6 +420,7 @@ docker exec container-name curl http://ollama:11434
 ```
 
 **Common issues**:
+
 1. **Service not on same network**: Add network to compose.yaml
 2. **Traefik can't route**: Check `traefik.docker.network` label
 3. **DNS not resolving**: Restart Docker daemon
@@ -443,6 +457,7 @@ docker nbs -f networks.toml
 **Error**: `Pool overlaps with other one on this address space`
 
 **Solution**: Change subnet in `networks.toml`:
+
 ```toml
 [networks.proxy]
 subnet = "172.30.0.0/24"  # Different subnet
@@ -456,15 +471,16 @@ Currently disabled in `docker/system/daemon.json`:
 
 ```json
 {
-  "ipv6": false
+    "ipv6": false
 }
 ```
 
 To enable:
+
 ```json
 {
-  "ipv6": true,
-  "fixed-cidr-v6": "fd00::/64"
+    "ipv6": true,
+    "fixed-cidr-v6": "fd00::/64"
 }
 ```
 
@@ -476,10 +492,10 @@ Override Docker's DNS per network:
 
 ```yaml
 networks:
-  proxy:
-    driver_opts:
-      com.docker.network.bridge.name: br-proxy
-      com.docker.network.bridge.dns: 1.1.1.1
+    proxy:
+        driver_opts:
+            com.docker.network.bridge.name: br-proxy
+            com.docker.network.bridge.dns: 1.1.1.1
 ```
 
 ### Network Encryption
@@ -488,9 +504,9 @@ For sensitive traffic (future consideration):
 
 ```yaml
 networks:
-  database:
-    driver: overlay
-    encrypted: true
+    database:
+        driver: overlay
+        encrypted: true
 ```
 
 Requires Docker Swarm.
@@ -512,6 +528,7 @@ Requires Docker Swarm.
 ---
 
 **Related Pages:**
+
 - [Architecture Overview](Architecture-Overview) - System design
 - [Docker Configuration](Docker-Configuration) - Network setup
 - [Docker CLI Plugins](Docker-CLI-Plugins) - Network bootstrap plugin

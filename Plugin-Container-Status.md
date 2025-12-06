@@ -8,6 +8,7 @@ Enhanced container status display with brief table format and detailed verbose o
 **Location**: `~/.docker/cli-plugins/docker-pps`
 
 `docker pps` provides two output modes:
+
 - **Brief**: Clean table format with essential information
 - **Verbose**: Detailed per-container information including labels, mounts, and full commands
 
@@ -35,6 +36,7 @@ docker pps --brief
 ```
 
 **Output:**
+
 ```
 CONTAINER NAME    STATUS              PORTS
 traefik           Up 2 hours         0.0.0.0:80->80/tcp, 0.0.0.0:443->443/tcp
@@ -56,6 +58,7 @@ docker pps --verbose mongodb
 ```
 
 **Output:**
+
 ```
 ==========================================
 Container: traefik

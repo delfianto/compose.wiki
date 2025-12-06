@@ -7,6 +7,7 @@ Enhanced `compose` command that simplifies Docker Compose operations with automa
 **Tool**: `compose` (installed at `/usr/local/bin/compose`)
 
 The `compose` wrapper enhances standard Docker Compose with:
+
 - Automatic `.env` and `.env.local` file loading
 - Sensible defaults for common commands
 - Hyphenated project name support
@@ -46,46 +47,58 @@ compose up  # ← Handles inheritance automatically
 ### Enhanced Commands
 
 **`compose up`**
+
 - Default: `docker compose up --remove-orphans --detach`
 - Starts containers in background, removes orphaned containers
+
 ```bash
 compose up
 compose up service-name
 ```
 
 **`compose down`**
+
 - Default: `docker compose down --remove-orphans --volumes`
 - Stops and removes containers, volumes, orphans
+
 ```bash
 compose down
 ```
 
 **`compose logs`**
+
 - Default: `docker compose logs -f --tail=100`
 - Follows last 100 lines
+
 ```bash
 compose logs
 compose logs service-name
 ```
 
 **`compose ps`**
+
 - Default: Pretty table format
 - Shows names, status, ports
+
 ```bash
 compose ps
 ```
 
 **`compose build`**
+
 - Default: `docker compose build --no-cache`
 - Forces rebuild without cache
+
 ```bash
 compose build
 compose build service-name
 ```
 
 **`compose exec`**
+
 - Default: `/bin/bash` if no command specified
 - Interactive shell access
+
 ```bash
 compose exec service-name
 compose exec service-name /bin/sh
@@ -93,14 +106,18 @@ compose exec service-name ls -la
 ```
 
 **`compose pull`**
+
 - Default: `docker compose pull --ignore-pull-failures`
 - Continues even if some images fail
+
 ```bash
 compose pull
 ```
 
 **`compose restart`, `compose start`, `compose stop`**
+
 - Standard operations, no modifications
+
 ```bash
 compose restart service-name
 compose start
@@ -137,6 +154,7 @@ Later files override earlier ones for duplicate keys.
 ### Project Structure Support
 
 **Single-level projects:**
+
 ```
 /srv/compose/database/
 ├── .env           # Auto-loaded
@@ -148,6 +166,7 @@ Later files override earlier ones for duplicate keys.
 ```
 
 **Nested projects:**
+
 ```
 /srv/compose/genai/ollama/
 ├── .env           # Auto-loaded
@@ -162,16 +181,19 @@ Later files override earlier ones for duplicate keys.
 The wrapper supports hyphenated project names for nested directories:
 
 **Environment Variable:**
+
 ```bash
 export COMPOSE_PROJECT=genai-ollama
 ```
 
 **Mapping:**
+
 - `genai-ollama` → `/srv/compose/genai/ollama`
 - `genai-openwebui` → `/srv/compose/genai/openwebui`
 - `genai-embedding` → `/srv/compose/genai/embedding`
 
 **Usage:**
+
 ```bash
 # In systemd service files
 COMPOSE_PROJECT=genai-ollama compose up
@@ -187,21 +209,25 @@ compose up
 ### Environment Variables
 
 **`COMPOSE_PROJECT`**
+
 - Project name (supports hyphens)
 - Maps hyphens to directory paths
 - Example: `genai-ollama` → `genai/ollama`
 
 **`COMPOSE_BASE`**
+
 - Base directory for projects
 - Default: current directory
 - Example: `/srv/compose`
 
 **`DOCKER_PG_FORMAT`**
+
 - Build progress format
 - Values: `auto`, `plain`, `tty`
 - Example: `export DOCKER_PG_FORMAT=plain`
 
 **`DOCKER_PS_FORMAT`**
+
 - Override default ps format
 - Uses Docker format strings
 - Example: `export DOCKER_PS_FORMAT="table {{.Names}}\t{{.Status}}"`
@@ -291,6 +317,7 @@ docker compose logs  # Use docker compose directly for no limits
 Use `compose` for manual operations, `composectl` for service management:
 
 **compose - Project directory operations:**
+
 ```bash
 cd /srv/compose/database
 compose up     # Manual start
@@ -299,6 +326,7 @@ compose down   # Manual stop
 ```
 
 **composectl - System-wide service management:**
+
 ```bash
 sudo composectl start database    # Systemd-managed start
 composectl status database        # Service status
@@ -306,6 +334,7 @@ composectl logs database          # Systemd logs
 ```
 
 **When to use each:**
+
 - **compose**: Development, testing, manual control, one-off commands
 - **composectl**: Production, systemd integration, auto-start, dependencies
 

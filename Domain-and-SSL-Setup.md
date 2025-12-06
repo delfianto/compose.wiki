@@ -25,6 +25,7 @@ Services    Certificates
 ```
 
 **Services accessible via subdomains:**
+
 - `https://yourdomain.com` - Homepage dashboard
 - `https://portainer.yourdomain.com` - Container management
 - `https://traefik.yourdomain.com` - Traefik dashboard
@@ -45,10 +46,10 @@ Using Cloudflare DNS challenge for Let's Encrypt:
 ### Step 1: Register Domain
 
 1. **Purchase a domain** from any registrar:
-   - Namecheap
-   - Google Domains
-   - Cloudflare Registrar
-   - Any other registrar
+    - Namecheap
+    - Google Domains
+    - Cloudflare Registrar
+    - Any other registrar
 
 **Cost**: Typically $10-15/year for `.com` domains.
 
@@ -56,16 +57,17 @@ Using Cloudflare DNS challenge for Let's Encrypt:
 
 1. **Create Cloudflare account** at [cloudflare.com](https://www.cloudflare.com/) (free tier is sufficient)
 2. **Add your domain** to Cloudflare:
-   - Dashboard → Add a Site
-   - Enter your domain name
-   - Select Free plan
+    - Dashboard → Add a Site
+    - Enter your domain name
+    - Select Free plan
 3. **Update nameservers** at your registrar:
-   - Cloudflare provides nameserver addresses (e.g., `ns1.cloudflare.com`)
-   - Go to your domain registrar's DNS settings
-   - Replace existing nameservers with Cloudflare's
+    - Cloudflare provides nameserver addresses (e.g., `ns1.cloudflare.com`)
+    - Go to your domain registrar's DNS settings
+    - Replace existing nameservers with Cloudflare's
 4. **Wait for DNS propagation** (typically 1-24 hours)
 
 **Resources:**
+
 - [Cloudflare - Add a Site](https://developers.cloudflare.com/fundamentals/setup/account-setup/add-site/)
 
 ### Step 3: Create Cloudflare API Token
@@ -73,34 +75,36 @@ Using Cloudflare DNS challenge for Let's Encrypt:
 Traefik needs an API token to create DNS records for certificate validation.
 
 1. **Go to Cloudflare Dashboard**:
-   - Click your profile icon (top right)
-   - Select "My Profile"
-   - Go to "API Tokens"
+    - Click your profile icon (top right)
+    - Select "My Profile"
+    - Go to "API Tokens"
 
 2. **Create Token**:
-   - Click "Create Token"
-   - Use "Edit zone DNS" template (recommended)
-   - Or create custom token
+    - Click "Create Token"
+    - Use "Edit zone DNS" template (recommended)
+    - Or create custom token
 
 3. **Configure Token Permissions**:
-   ```
-   Permissions:
-     Zone → DNS → Edit
 
-   Zone Resources:
-     Include → Specific zone → yourdomain.com
+    ```
+    Permissions:
+      Zone → DNS → Edit
 
-   (Optional) Client IP Address Filtering:
-     Your server's IP address
-   ```
+    Zone Resources:
+      Include → Specific zone → yourdomain.com
+
+    (Optional) Client IP Address Filtering:
+      Your server's IP address
+    ```
 
 4. **Create and Save Token**:
-   - Click "Continue to summary"
-   - Click "Create Token"
-   - **SAVE THE TOKEN** (shown only once!)
-   - Copy to a secure location
+    - Click "Continue to summary"
+    - Click "Create Token"
+    - **SAVE THE TOKEN** (shown only once!)
+    - Copy to a secure location
 
 **Resources:**
+
 - [Cloudflare API Token Creation](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/)
 
 ### Step 4: Configure This Project
@@ -164,23 +168,25 @@ sudo composectl logs panel | grep -i certificate
 
 1. **Wait for Traefik to start** (~30 seconds)
 2. **Check certificate status**:
-   ```bash
-   # View Traefik dashboard
-   https://traefik.yourdomain.com
-   # Check HTTP Routers and Certificates sections
-   ```
+
+    ```bash
+    # View Traefik dashboard
+    https://traefik.yourdomain.com
+    # Check HTTP Routers and Certificates sections
+    ```
 
 3. **Test HTTPS access**:
-   ```bash
-   curl -I https://yourdomain.com
-   # Should return 200 OK with valid SSL
-   ```
+
+    ```bash
+    curl -I https://yourdomain.com
+    # Should return 200 OK with valid SSL
+    ```
 
 4. **Verify certificate details**:
-   ```bash
-   openssl s_client -connect yourdomain.com:443 -servername yourdomain.com
-   # Check issuer: Let's Encrypt Authority
-   ```
+    ```bash
+    openssl s_client -connect yourdomain.com:443 -servername yourdomain.com
+    # Check issuer: Let's Encrypt Authority
+    ```
 
 ## DNS Configuration
 
@@ -226,14 +232,14 @@ Proxy status: DNS only (gray cloud)
 ### Proxy Status: DNS Only vs Proxied
 
 - **DNS only (gray cloud)**: Recommended for homelab
-  - Direct connection to your server
-  - Traefik handles SSL
-  - No Cloudflare WAF/CDN
+    - Direct connection to your server
+    - Traefik handles SSL
+    - No Cloudflare WAF/CDN
 
 - **Proxied (orange cloud)**: Optional for public services
-  - Traffic goes through Cloudflare
-  - Cloudflare provides DDoS protection and CDN
-  - May have issues with Let's Encrypt DNS challenge
+    - Traffic goes through Cloudflare
+    - Cloudflare provides DDoS protection and CDN
+    - May have issues with Let's Encrypt DNS challenge
 
 **Recommendation**: Use **DNS only** (gray cloud) for homelab deployments.
 
@@ -242,6 +248,7 @@ Proxy status: DNS only (gray cloud)
 ### Certificate Not Generating
 
 **Check Traefik logs:**
+
 ```bash
 sudo composectl logs panel | grep -i acme
 sudo composectl logs panel | grep -i certificate
@@ -250,18 +257,18 @@ sudo composectl logs panel | grep -i certificate
 **Common issues:**
 
 1. **Invalid API token**:
-   - Verify token in `/srv/compose/panel/secret/cf_dns.secret`
-   - Check token has "Zone → DNS → Edit" permission
-   - Regenerate token if expired
+    - Verify token in `/srv/compose/panel/secret/cf_dns.secret`
+    - Check token has "Zone → DNS → Edit" permission
+    - Regenerate token if expired
 
 2. **DNS not propagated**:
-   - Wait 1-24 hours after changing nameservers
-   - Verify with: `dig yourdomain.com`
-   - Check Cloudflare dashboard shows "Active"
+    - Wait 1-24 hours after changing nameservers
+    - Verify with: `dig yourdomain.com`
+    - Check Cloudflare dashboard shows "Active"
 
 3. **Rate limiting**:
-   - Let's Encrypt has rate limits (5 certs per domain per week)
-   - Wait or use staging environment for testing
+    - Let's Encrypt has rate limits (5 certs per domain per week)
+    - Wait or use staging environment for testing
 
 ### DNS Resolution Fails
 
@@ -312,11 +319,12 @@ sudo composectl logs panel
 For testing, use staging environment to avoid rate limits:
 
 Edit `/srv/compose/panel/compose.yaml`:
+
 ```yaml
 services:
-  traefik:
-    command:
-      - --certificatesresolvers.letsencrypt.acme.caserver=https://acme-staging-v02.api.letsencrypt.org/directory
+    traefik:
+        command:
+            - --certificatesresolvers.letsencrypt.acme.caserver=https://acme-staging-v02.api.letsencrypt.org/directory
 ```
 
 **Remember**: Staging certificates won't be trusted by browsers (expected).
@@ -326,6 +334,7 @@ services:
 Traefik automatically requests wildcard certificates (`*.yourdomain.com`) when using DNS challenge.
 
 Verify in Traefik dashboard:
+
 - Go to `https://traefik.yourdomain.com`
 - Check "Certificates" section
 - Look for `*.yourdomain.com`
@@ -352,12 +361,14 @@ See: [Traefik Multi-Domain Setup](https://doc.traefik.io/traefik/https/acme/)
 ## Resources
 
 ### Official Documentation
+
 - [Traefik Let's Encrypt](https://doc.traefik.io/traefik/https/acme/)
 - [Traefik Cloudflare DNS Challenge](https://doc.traefik.io/traefik/https/acme/#dnschallenge)
 - [Cloudflare API Tokens](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/)
 - [Let's Encrypt DNS Challenge](https://letsencrypt.org/docs/challenge-types/#dns-01-challenge)
 
 ### Useful Tools
+
 - [SSL Labs Server Test](https://www.ssllabs.com/ssltest/) - Test SSL configuration
 - [Let's Debug](https://letsdebug.net/) - Debug Let's Encrypt issues
 - [DNS Checker](https://dnschecker.org/) - Verify DNS propagation
@@ -365,7 +376,7 @@ See: [Traefik Multi-Domain Setup](https://doc.traefik.io/traefik/https/acme/)
 ---
 
 **Next Steps:**
+
 - [Quick Start Guide](Quick-Start) - Complete installation
 - [Configuration Management](Configuration-Management) - Environment setup
 - [Core Infrastructure](Core-Infrastructure) - Traefik detailed configuration
-

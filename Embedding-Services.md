@@ -20,6 +20,7 @@ Embeddings are numerical representations of text that capture semantic meaning:
 ### Example Use Cases
 
 **Semantic Search:**
+
 ```
 Query: "How to train a dog"
 Matches: "Canine training tips" (high similarity)
@@ -27,6 +28,7 @@ Doesn't match: "How to draw a dog" (low similarity despite keywords)
 ```
 
 **RAG System:**
+
 ```
 1. User uploads document
 2. TEI generates embeddings for chunks
@@ -60,12 +62,12 @@ TEI_MAX_CLIENT_BATCH_SIZE=32
 
 **Common Models:**
 
-| Model | Dimensions | Best For | Size |
-|-------|------------|----------|------|
-| BAAI/bge-large-en-v1.5 | 1024 | English, high quality | 1.34 GB |
-| BAAI/bge-small-en-v1.5 | 384 | English, fast | 133 MB |
-| sentence-transformers/all-MiniLM-L6-v2 | 384 | General purpose | 90 MB |
-| intfloat/e5-large-v2 | 1024 | Multilingual | 1.34 GB |
+| Model                                  | Dimensions | Best For              | Size    |
+| -------------------------------------- | ---------- | --------------------- | ------- |
+| BAAI/bge-large-en-v1.5                 | 1024       | English, high quality | 1.34 GB |
+| BAAI/bge-small-en-v1.5                 | 384        | English, fast         | 133 MB  |
+| sentence-transformers/all-MiniLM-L6-v2 | 384        | General purpose       | 90 MB   |
+| intfloat/e5-large-v2                   | 1024       | Multilingual          | 1.34 GB |
 
 ### Ports and Networks
 
@@ -115,6 +117,7 @@ curl -X POST http://localhost:8081/embed \
 **URL**: `http://embedding:8081` (from containers) or `http://localhost:8081` (from host)
 
 **Python with OpenAI SDK:**
+
 ```python
 from openai import OpenAI
 
@@ -135,6 +138,7 @@ print(f"Embedding dimension: {len(embedding)}")
 ### Native TEI API
 
 **Single text:**
+
 ```bash
 curl -X POST http://localhost:8081/embed \
   -H "Content-Type: application/json" \
@@ -142,6 +146,7 @@ curl -X POST http://localhost:8081/embed \
 ```
 
 **Batch embedding:**
+
 ```bash
 curl -X POST http://localhost:8081/embed \
   -H "Content-Type: application/json" \
@@ -155,6 +160,7 @@ curl -X POST http://localhost:8081/embed \
 ```
 
 **Python requests:**
+
 ```python
 import requests
 
@@ -174,6 +180,7 @@ print(f"Generated {len(embeddings)} embeddings")
 Open WebUI automatically uses TEI when configured:
 
 **Configuration** (`genai/openwebui/env/openwebui.env`):
+
 ```bash
 RAG_EMBEDDING_ENGINE=openai
 RAG_OPENAI_API_BASE_URL=http://embedding:8081/v1
@@ -181,6 +188,7 @@ RAG_EMBEDDING_MODEL=BAAI/bge-large-en-v1.5
 ```
 
 **Usage:**
+
 1. Upload document in Open WebUI
 2. TEI generates embeddings automatically
 3. Stored in Qdrant vector database
@@ -189,6 +197,7 @@ RAG_EMBEDDING_MODEL=BAAI/bge-large-en-v1.5
 ### With Qdrant
 
 **Python example:**
+
 ```python
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams, PointStruct
@@ -258,6 +267,7 @@ vectorstore = Qdrant.from_texts(
 ### Choosing an Embedding Model
 
 **Factors to consider:**
+
 - **Language** - English only vs. multilingual
 - **Dimension** - Higher = better quality, more storage/compute
 - **Speed** - Smaller models are faster
@@ -266,29 +276,35 @@ vectorstore = Qdrant.from_texts(
 **Recommendations:**
 
 **Best Quality (English):**
+
 - `BAAI/bge-large-en-v1.5` (1024 dim)
 - `intfloat/e5-large-v2` (1024 dim)
 
 **Balanced (English):**
+
 - `BAAI/bge-base-en-v1.5` (768 dim)
 - `sentence-transformers/all-mpnet-base-v2` (768 dim)
 
 **Fast/Small (English):**
+
 - `BAAI/bge-small-en-v1.5` (384 dim)
 - `sentence-transformers/all-MiniLM-L6-v2` (384 dim)
 
 **Multilingual:**
+
 - `intfloat/multilingual-e5-large` (1024 dim)
 - `sentence-transformers/paraphrase-multilingual-mpnet-base-v2` (768 dim)
 
 ### Changing Models
 
 Edit `env/embedding.env`:
+
 ```bash
 TEI_MODEL=sentence-transformers/all-MiniLM-L6-v2
 ```
 
 Restart service:
+
 ```bash
 sudo composectl restart genai-embedding
 ```
@@ -300,11 +316,13 @@ Model downloads automatically on first start.
 ### GPU Memory
 
 **Check VRAM usage:**
+
 ```bash
 nvidia-smi
 ```
 
 **Typical VRAM usage:**
+
 - Small models (384 dim): 1-2 GB
 - Base models (768 dim): 2-3 GB
 - Large models (1024 dim): 3-4 GB
@@ -323,6 +341,7 @@ embeddings = requests.post(url, json={"inputs": texts}).json()
 ```
 
 **Adjust batch size** (`env/embedding.env`):
+
 ```bash
 TEI_MAX_BATCH_SIZE=64  # Process up to 64 at once
 ```
@@ -330,6 +349,7 @@ TEI_MAX_BATCH_SIZE=64  # Process up to 64 at once
 ### Caching
 
 TEI caches recent embeddings. For repeated text:
+
 - First call: ~50ms
 - Cached call: ~5ms
 
@@ -387,11 +407,13 @@ sudo composectl stop genai-swarmui
 ### Slow Embedding Generation
 
 **Causes:**
+
 - Running on CPU (GPU not detected)
 - Large batch size overwhelming GPU
 - Large model for simple use case
 
 **Solutions:**
+
 ```bash
 # Verify GPU usage
 nvidia-smi
