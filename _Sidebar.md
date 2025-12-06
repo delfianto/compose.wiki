@@ -47,11 +47,8 @@
 - [Container Status (pps)](Plugin-Container-Status)
 - [GPU Checker (smi)](Plugin-GPU-Checker)
 
-## Operations
-
-- [Troubleshooting](Troubleshooting)
-
 ## Reference
 
 - [Environment Variables](Environment-Variables)
 - [Port Reference](Port-Reference)
+- [Troubleshooting](Troubleshooting)
