@@ -272,15 +272,4 @@ sudo composectl start database
 
 See: [Docker Compose Wrapper](Docker-Compose-Wrapper) for enhanced `compose` command usage.
 
-## Getting Help
-
-- 📖 [Troubleshooting Guide](Troubleshooting)
-- 📚 [Configuration Management](Configuration-Management)
-- 🔧 [Service Management](Service-Management)
-- 💬 GitHub Issues for bug reports
-
----
-
-**Installation complete!** 🎉
-
 Next: [Configuration Guide](Configuration-Guide) to learn about environment management →
