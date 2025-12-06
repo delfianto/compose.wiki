@@ -452,14 +452,14 @@ Scripts run automatically on first container startup (empty data volume).
 │  ┌─────────┐  ┌─────────┐  ┌──────┐  │
 │  │ MongoDB │  │pgvector │  │Qdrant│  │
 │  │  :27017 │  │  :5432  │  │ :6333│  │
-│  └────▲────┘  └────▲────┘  └───▲──┘ │
+│  └────▲────┘  └────▲────┘  └───▲──┘  │
 │       │            │            │    │
 └───────┼────────────┼────────────┼────┘
         │            │            │
     ┌───▼────────────▼────────────▼──┐
-    │   GenAI Services, Apps, etc     │
-    │      (database network)         │
-    └─────────────────────────────────┘
+    │   GenAI Services, Apps, etc    │
+    │      (database network)        │
+    └────────────────────────────────┘
 
          Qdrant only:
               │
