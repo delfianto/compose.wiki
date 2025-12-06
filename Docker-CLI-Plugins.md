@@ -1,8 +1,12 @@
-This project includes 5 custom Docker CLI plugins that extend Docker's functionality with useful tools for image management, network setup, and GPU monitoring.
+This project includes some Docker CLI plugins that extend Docker's functionality with useful tools for image management, network setup, and checking for NVIDIA GPU support in your containers.
 
 ## Overview
 
-All plugins are Python-based and integrate seamlessly with the `docker` command.
+All plugins are Python-based and integrate seamlessly with the `docker` command. Pardon me for the absurd command names...
+
+> There are only two hard things in Computer Science: cache invalidation and naming things.
+>
+> -- Phil Karlton
 
 ### Available Plugins
 
