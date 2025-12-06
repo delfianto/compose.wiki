@@ -253,11 +253,11 @@ Now that you have the basics running:
 
 While you can use `docker compose` directly, it's **not recommended** because:
 
-- ❌ Requires manual `.env` file management
-- ❌ No dependency orchestration
-- ❌ No reliable auto-restart on reboot
-- ❌ Error-prone secret management
-- ❌ Inconsistent across services
+- Requires manual `.env` file management
+- No dependency orchestration
+- No reliable auto-restart on reboot
+- Error-prone secret management
+- Inconsistent across services
 
 **Manual example** (tedious):
 ```bash
