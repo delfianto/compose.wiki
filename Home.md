@@ -2,7 +2,7 @@ Welcome to the comprehensive **systemd-managed Docker Compose framework** for se
 
 ## What is This?
 
-A production-ready, modular collection of Docker Compose files and management tools for orchestrating a complete self-hosted environment. This project solves Docker's unreliable auto-start mechanisms through proper systemd integration and dependency management.
+A modular collection of Docker Compose files and management tools for orchestrating a complete self-hosted environment. This project solves Docker's unreliable auto-start mechanisms through proper systemd integration and dependency management.
 
 ## Key Services
 
