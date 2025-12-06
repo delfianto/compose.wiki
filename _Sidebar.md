@@ -16,6 +16,20 @@
 - [Systemd Integration](Systemd-Integration)
 - [Docker Configuration](Docker-Configuration)
 
+## System Management
+
+- [Service Management (composectl)](Service-Management)
+- [Installation & Deployment](Installation-and-Deployment)
+- [Docker Compose Wrapper](Docker-Compose-Wrapper)
+
+## Docker CLI Plugins
+
+- [Plugin Overview](Docker-CLI-Plugins)
+- [Network Bootstrap (nbs)](Plugin-Network-Bootstrap)
+- [Image Management (img, imu)](Plugin-Image-Management)
+- [Container Status (pps)](Plugin-Container-Status)
+- [GPU Checker (smi)](Plugin-GPU-Checker)
+
 ## Core Services
 
 - [Application Panels](App-Panels)
@@ -32,20 +46,6 @@
 
 - [Plex Media Server](Plex-Media-Server)
 - [StashApp](StashApp)
-
-## System Management
-
-- [Service Management (composectl)](Service-Management)
-- [Installation & Deployment](Installation-and-Deployment)
-- [Docker Compose Wrapper](Docker-Compose-Wrapper)
-
-## Docker CLI Plugins
-
-- [Plugin Overview](Docker-CLI-Plugins)
-- [Network Bootstrap (nbs)](Plugin-Network-Bootstrap)
-- [Image Management (img, imu)](Plugin-Image-Management)
-- [Container Status (pps)](Plugin-Container-Status)
-- [GPU Checker (smi)](Plugin-GPU-Checker)
 
 ## Reference
 
