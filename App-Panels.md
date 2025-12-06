@@ -6,7 +6,7 @@ The **panel** service group (`/srv/compose/panel`) consists of three critical co
 
 - **Traefik** - Reverse proxy with automatic SSL/TLS certificate management
 - **Portainer** - Web-based Docker environment management interface
-- **Homepage** - Unified dashboard for monitoring all services
+- **Homepage** - Unified dashboard for all services
 
 ## Services
 

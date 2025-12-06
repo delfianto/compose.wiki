@@ -9,17 +9,17 @@
 - [Domain & SSL Setup](Domain-and-SSL-Setup)
 - [Configuration Guide](Configuration-Guide)
 
-## Core Concepts
+## Basic Concepts
 
 - [Architecture Overview](Architecture-Overview)
 - [Network Topology](Network-Topology)
 - [Systemd Integration](Systemd-Integration)
-
-## Infrastructure
-
-- [Core Services](Core-Services)
-- [Database Stack](Database-Stack)
 - [Docker Configuration](Docker-Configuration)
+
+## Core Services
+
+- [Application Panels](App-Panels)
+- [Database Stack](Database-Stack)
 
 ## AI/ML Services
 
