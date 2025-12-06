@@ -18,9 +18,9 @@
 
 ## System Management
 
-- [Service Management (composectl)](Service-Management)
 - [Installation & Deployment](Installation-and-Deployment)
-- [Docker Compose Wrapper](Docker-Compose-Wrapper)
+- [Docker Compose Wrapper](Compose-Wrapper)
+- [Service Management](Service-Management)
 
 ## Docker CLI Plugins
 
