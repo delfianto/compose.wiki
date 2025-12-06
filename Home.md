@@ -33,13 +33,13 @@ A production-ready, modular collection of Docker Compose files and management to
 
 ## Core Features
 
-✅ **Systemd Integration** - Reliable service orchestration with dependency management
-✅ **Modular Architecture** - Independent, reusable service stacks
-✅ **Network Isolation** - 5 isolated Docker networks (proxy, database, genai, auth, metrics)
-✅ **GPU Acceleration** - NVIDIA support for AI inference and transcoding
-✅ **Automatic SSL/TLS** - Let's Encrypt certificates via Cloudflare DNS
-✅ **Configuration Management** - Flexible environment system with secret support
-✅ **Custom Docker Plugins** - Enhanced CLI tools for image/container management
+- ✅ **Systemd Integration** - Reliable service orchestration with dependency management
+- ✅ **Modular Architecture** - Independent, reusable service stacks
+- ✅ **Network Isolation** - 5 isolated Docker networks (proxy, database, genai, auth, metrics)
+- ✅ **GPU Acceleration** - NVIDIA support for AI inference and transcoding
+- ✅ **Automatic SSL/TLS** - Let's Encrypt certificates via Cloudflare DNS
+- ✅ **Configuration Management** - Flexible environment system with secret support
+- ✅ **Custom Docker Plugins** - Enhanced CLI tools for image/container management
 
 ## Quick Navigation
 
