@@ -1,6 +1,6 @@
 # Quick Start Guide
 
-Get your Docker Compose orchestration framework up and running in 5 minutes!
+Get your Docker Compose orchestration framework up and running in no time!
 
 ## Before You Begin
 
