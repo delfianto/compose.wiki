@@ -56,5 +56,3 @@
 
 - [Environment Variables](Environment-Variables)
 - [Port Reference](Port-Reference)
-- [Command Reference](Command-Reference)
-- [File Structure](File-Structure)
