@@ -509,20 +509,6 @@ networks:
 
 Requires Docker Swarm.
 
-## Best Practices
-
-✅ **Use external networks**: Define networks once, reference in all services
-✅ **Minimal network exposure**: Only join networks you need
-✅ **Internal by default**: Keep most networks internal
-✅ **Label networks**: Use labels for documentation
-✅ **Consistent naming**: Follow network naming convention
-✅ **Document network purpose**: Update this wiki when adding networks
-
-❌ **Don't use default bridge**: Create custom networks
-❌ **Don't expose database ports**: Keep databases internal
-❌ **Don't overlap subnets**: Plan IP ranges carefully
-❌ **Don't use host network mode**: Breaks isolation
-
 ---
 
 **Related Pages:**
@@ -530,4 +516,3 @@ Requires Docker Swarm.
 - [Architecture Overview](Architecture-Overview) - System design
 - [Docker Configuration](Docker-Configuration) - Network setup
 - [Docker CLI Plugins](Docker-CLI-Plugins) - Network bootstrap plugin
-- [Security Best Practices](Security-Best-Practices) - Network security

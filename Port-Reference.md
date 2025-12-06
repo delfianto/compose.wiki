@@ -228,26 +228,6 @@ Internal networks automatically block external access:
 
 Only `proxy` network can be accessed externally (via Traefik).
 
-## Port Security Best Practices
-
-✅ **DO**:
-
-- Expose only ports 80/443 externally
-- Use Traefik for all web services
-- Keep databases on internal networks
-- Use strong authentication on exposed services
-- Monitor port access with fail2ban
-
-❌ **DON'T**:
-
-- Expose database ports to internet
-- Use default ports for sensitive services
-- Allow unauthenticated access
-- Forward unnecessary ports
-- Disable firewalls
-
-## Troubleshooting Port Issues
-
 ### Port Already in Use
 
 ```bash
@@ -395,5 +375,4 @@ Avoid using these well-known ports:
 
 - [Network Topology](Network-Topology) - Network architecture
 - [Core Infrastructure](Core-Infrastructure) - Traefik configuration
-- [Security Best Practices](Security-Best-Practices) - Port security
 - [Troubleshooting](Troubleshooting) - Port issues

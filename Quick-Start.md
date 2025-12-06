@@ -250,9 +250,6 @@ Now that you have the basics running:
 
 1. **Customize Configuration**: Review [Configuration Management](Configuration-Management)
 2. **Add More Services**: Explore [GenAI Services](GenAI-Overview) or [Media Services](Plex-Media-Server)
-3. **Set Up Monitoring**: Configure metrics and observability
-4. **Backup Strategy**: Plan [Backup & Recovery](Backup-and-Recovery)
-5. **Security Hardening**: Review [Security Best Practices](Security-Best-Practices)
 
 ## Alternative: Manual Docker Compose (Not Recommended)
 

@@ -441,4 +441,3 @@ See: [Network Topology](Network-Topology) for metrics network setup
 - [Network Topology](Network-Topology) - Detailed network architecture
 - [Systemd Integration](Systemd-Integration) - Service management
 - [Configuration Management](Configuration-Management) - Environment configuration
-- [Security Best Practices](Security-Best-Practices) - Security hardening
