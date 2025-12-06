@@ -14,7 +14,6 @@
 - [Architecture Overview](Architecture-Overview)
 - [Network Topology](Network-Topology)
 - [Systemd Integration](Systemd-Integration)
-- [Configuration Management](Configuration-Management)
 
 ## Infrastructure
 
