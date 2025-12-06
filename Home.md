@@ -56,11 +56,10 @@ A modular collection of Docker Compose files and management tools for orchestrat
 
 - [Architecture Overview](Architecture-Overview) - System design and network topology
 - [Systemd Integration](Systemd-Integration) - Why systemd and how it works
-- [Configuration Management](Configuration-Management) - `.env` files and override patterns
 
 ### 🛠️ Service Documentation
 
-- [Core Infrastructure](Core-Infrastructure) - Traefik, Portainer, Homepage
+- [Core Services](Core-Services) - Traefik, Portainer, Homepage
 - [Database Stack](Database-Stack) - MongoDB, PostgreSQL, Qdrant
 - [GenAI Services](GenAI-Overview) - AI/ML service stack
 - [Media Services](Plex-Media-Server) - Plex and StashApp
@@ -68,7 +67,7 @@ A modular collection of Docker Compose files and management tools for orchestrat
 ### 🔧 System Management
 
 - [Service Management](Service-Management) - Using `composectl` to manage services
-- [Docker Compose Wrapper](Docker-Compose-Wrapper) - Enhanced `compose` command
+- [Docker Compose Wrapper](Compose-Wrapper) - Enhanced `compose` command
 - [Docker CLI Plugins](Docker-CLI-Plugins) - Custom Docker extensions
 
 ### 📖 Operations & Reference
@@ -76,13 +75,6 @@ A modular collection of Docker Compose files and management tools for orchestrat
 - [Troubleshooting](Troubleshooting) - Common issues and solutions
 - [Environment Variables](Environment-Variables) - Complete variable reference
 - [Port Reference](Port-Reference) - Service ports and endpoints
-- [Command Reference](Command-Reference) - All CLI commands
-
-## Platform Support
-
-- ✅ **Linux** (Arch, Ubuntu, Debian, RHEL-based) with systemd
-- ❓ **macOS** - Untested, systemd integration would need alternatives
-- ❓ **Windows WSL** - Untested, may require modifications
 
 ## Requirements
 
@@ -96,7 +88,6 @@ A modular collection of Docker Compose files and management tools for orchestrat
 
 - 📖 Check the [Troubleshooting](Troubleshooting) guide
 - 🔍 Use the sidebar navigation to find specific topics
-- 💡 Review [Configuration Management](Configuration-Management) for common setup questions
 
 ## Repository Structure
 
@@ -115,25 +106,6 @@ A modular collection of Docker Compose files and management tools for orchestrat
 │   └── risuai/
 ├── plex/               # Plex Media Server + Tautulli
 └── stash/              # StashApp media server
-```
-
-## Quick Commands
-
-```bash
-# Check service status
-sudo composectl status panel database genai-ollama
-
-# Start services with dependencies
-sudo composectl start panel
-
-# View logs
-sudo composectl logs panel
-
-# Restart a service
-sudo composectl restart genai-ollama
-
-# List all services
-sudo composectl list
 ```
 
 ## License

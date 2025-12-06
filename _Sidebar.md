@@ -32,7 +32,7 @@
 
 ## Core Services
 
-- [Application Panels](App-Panels)
+- [Core Services](Core-Services)
 - [Database Stack](Database-Stack)
 
 ## AI/ML Services
